@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Вход')}"></head>
+<body class="bg-light">
+<div class="container" style="max-width: 440px; margin-top: 8vh;">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h4 class="card-title mb-1">Вход в систему</h4>
+            <p class="text-muted small mb-4">Информационно-справочная система отдела кадров</p>
+
+            <div th:if="${param.error}" class="alert alert-danger py-2" role="alert">
+                Неверный логин или пароль
+            </div>
+            <div th:if="${param.logout}" class="alert alert-success py-2" role="alert">
+                Вы вышли из системы
+            </div>
+            <div th:if="${successMessage}" class="alert alert-success py-2" role="alert"
+                 th:text="${successMessage}">Готово</div>
+
+            <form id="login-form" th:action="@{/login}" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Логин</label>
+                    <input class="form-control" id="username" name="username" autocomplete="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Пароль</label>
+                    <input class="form-control" id="password" name="password" type="password"
+                           autocomplete="current-password" required>
+                </div>
+                <button class="btn btn-primary w-100" type="submit">Войти</button>
+            </form>
+
+            <hr class="my-4">
+            <p class="small mb-1">Тестовые учётные записи:</p>
+            <ul class="small text-muted mb-3">
+                <li>менеджер по кадрам — <code>hr</code> / <code>123</code></li>
+                <li>администратор — <code>admin</code> / <code>123</code></li>
+            </ul>
+            <a th:href="@{/register}" class="small">Зарегистрироваться</a>
+            <span class="text-muted small">·</span>
+            <a th:href="@{/about}" class="small">Об авторе</a>
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

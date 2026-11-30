@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Статистика')}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div th:replace="~{fragments/layout :: messages}"></div>
+
+<div class="container">
+    <h4 class="mb-3">Статистика по кадровому составу</h4>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <div class="display-6" th:text="${totalEmployees}">0</div>
+                    <div class="text-muted small">сотрудников в системе</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <div class="display-6" th:text="${totalDepartments}">0</div>
+                    <div class="text-muted small">подразделений</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <div class="display-6" th:text="${totalUsers}">0</div>
+                    <div class="text-muted small">пользователей системы</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center shadow-sm h-100">
+                <div class="card-body">
+                    <div class="display-6"><span th:text="${averageYears}">0</span> <small class="fs-6">лет</small></div>
+                    <div class="text-muted small">средний стаж сотрудника</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Численность сотрудников по подразделениям</strong></div>
+                <div class="card-body">
+                    <div th:if="${#lists.isEmpty(departmentStats)}" class="text-muted">
+                        Данных пока нет — добавьте сотрудников и подразделения.
+                    </div>
+                    <div th:each="s : ${departmentStats}" class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span th:text="${s.name}">Подразделение</span>
+                            <span class="text-muted"><span th:text="${s.count}">0</span> чел.</span>
+                        </div>
+                        <div class="progress" style="height: 18px;">
+                            <div class="progress-bar" role="progressbar"
+                                 th:style="'width: ' + ${s.percent} + '%'"
+                                 th:attr="aria-valuenow=${s.count}"
+                                 aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white"><strong>Качество заполнения карточек</strong></div>
+                <div class="card-body">
+                    <table class="table table-sm mb-0">
+                        <tbody>
+                        <tr>
+                            <th>Без подразделения</th>
+                            <td class="text-end" th:text="${withoutDepartment}">0</td>
+                        </tr>
+                        <tr>
+                            <th>Без адреса почты</th>
+                            <td class="text-end" th:text="${withoutEmail}">0</td>
+                        </tr>
+                        <tr>
+                            <th>Всего записей</th>
+                            <td class="text-end" th:text="${totalEmployees}">0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <p class="small text-muted mt-3 mb-0">
+                        Показатели рассчитываются по данным БД и обновляются при каждом открытии страницы.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

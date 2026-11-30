@@ -1,0 +1,26 @@
+# Сборка и артефакты
+target/
+*.class
+*.jar
+*.war
+
+# База данных H2 (файловый режим)
+data/
+*.mv.db
+*.trace.db
+*.lock.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.iws
+
+# ОС и мусор
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Логи и временные файлы
+*.log
+tmp/

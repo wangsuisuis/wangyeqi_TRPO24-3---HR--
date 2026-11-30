@@ -1,0 +1,45 @@
+package com.example.hrmini;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+
+public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+
+    /**
+     * Поиск по всем отображаемым атрибутам сотрудника: ФИО, должность, подразделение.
+     * Параметры передаются через :q (именованные), поэтому SQL-инъекция невозможна.
+     */
+    @Query(value = """
+            select e from Employee e left join e.department d
+            where lower(e.lastName)  like lower(concat('%', :q, '%'))
+               or lower(e.firstName) like lower(concat('%', :q, '%'))
+               or lower(coalesce(e.middleName, '')) like lower(concat('%', :q, '%'))
+               or lower(e.position)  like lower(concat('%', :q, '%'))
+               or lower(coalesce(d.name, '')) like lower(concat('%', :q, '%'))
+            """,
+            countQuery = """
+            select count(e) from Employee e left join e.department d
+            where lower(e.lastName)  like lower(concat('%', :q, '%'))
+               or lower(e.firstName) like lower(concat('%', :q, '%'))
+               or lower(coalesce(e.middleName, '')) like lower(concat('%', :q, '%'))
+               or lower(e.position)  like lower(concat('%', :q, '%'))
+               or lower(coalesce(d.name, '')) like lower(concat('%', :q, '%'))
+            """)
+    Page<Employee> search(@Param("q") String q, Pageable pageable);
+
+    /** Количество сотрудников по подразделениям — для страницы статистики. */
+    @Query("""
+            select d.name, count(e)
+            from Department d left join Employee e on e.department = d
+            group by d.name
+            order by count(e) desc, d.name asc
+            """)
+    List<Object[]> countGroupedByDepartment();
+
+    long countByDepartmentId(Long departmentId);
+}

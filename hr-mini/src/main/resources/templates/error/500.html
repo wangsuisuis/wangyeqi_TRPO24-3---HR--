@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Ошибка сервера')}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+
+<div class="container text-center" style="max-width: 640px; margin-top: 6vh;">
+    <div class="display-1 text-danger">500</div>
+    <h4 class="mb-3">Внутренняя ошибка сервера</h4>
+    <p class="text-muted" th:text="${message ?: 'При обработке запроса произошла ошибка.'}">
+        При обработке запроса произошла ошибка.
+    </p>
+    <p class="small text-muted">Приложение продолжает работу — попробуйте повторить действие.</p>
+    <a class="btn btn-primary" th:href="@{/employees}">На главную</a>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

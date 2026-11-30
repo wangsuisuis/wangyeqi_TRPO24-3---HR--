@@ -1,0 +1,61 @@
+package com.example.hrmini;
+
+import jakarta.validation.Valid;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+/**
+ * Регистрация новых пользователей. Самостоятельно зарегистрироваться можно
+ * только с ролью HR; повышение до ADMIN выполняет администратор.
+ */
+@Controller
+public class AuthController {
+
+    private final AppUserRepository userRepository;
+    private final PasswordEncoderHolder encoderHolder;
+
+    public AuthController(AppUserRepository userRepository, PasswordEncoderHolder encoderHolder) {
+        this.userRepository = userRepository;
+        this.encoderHolder = encoderHolder;
+    }
+
+    @GetMapping("/register")
+    public String registerForm(Model model) {
+        model.addAttribute("form", new RegisterForm());
+        return "register";
+    }
+
+    @PostMapping("/register")
+    public String register(@Valid @ModelAttribute("form") RegisterForm form,
+                           BindingResult binding,
+                           RedirectAttributes ra) {
+
+        if (form.getUsername() != null
+                && userRepository.existsByUsernameIgnoreCase(form.getUsername().trim())) {
+            binding.rejectValue("username", "user.username.exists",
+                    "Пользователь с таким логином уже существует");
+        }
+        if (form.getPassword() != null && !form.getPassword().equals(form.getConfirmPassword())) {
+            binding.rejectValue("confirmPassword", "user.password.mismatch", "Пароли не совпадают");
+        }
+        if (binding.hasErrors()) {
+            return "register";
+        }
+
+        AppUser entity = new AppUser();
+        entity.setUsername(form.getUsername().trim());
+        entity.setFullName(form.getFullName().trim());
+        entity.setPassword(encoderHolder.encoder().encode(form.getPassword()));
+        entity.setRole(Role.HR);
+        entity.setEnabled(true);
+        userRepository.save(entity);
+
+        ra.addFlashAttribute("successMessage", "Регистрация завершена. Войдите под новым логином.");
+        return "redirect:/login";
+    }
+}

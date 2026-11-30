@@ -1,0 +1,58 @@
+package com.example.hrmini;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+/**
+ * Форма регистрации. Отдельный объект нужен, чтобы валидировать только те поля,
+ * которые заполняет пользователь: роль и признак активности назначаются сервером.
+ */
+public class RegisterForm {
+
+    @NotBlank(message = "{user.username.required}")
+    @Size(min = 3, max = 40, message = "{user.username.size.register}")
+    private String username;
+
+    @NotBlank(message = "{user.fullName.required}")
+    @Size(max = 100, message = "{user.fullName.size}")
+    private String fullName;
+
+    @NotBlank(message = "{user.password.required}")
+    @Size(min = 3, max = 60, message = "{user.password.short}")
+    private String password;
+
+    @NotBlank(message = "{user.password.confirm.required}")
+    private String confirmPassword;
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getConfirmPassword() {
+        return confirmPassword;
+    }
+
+    public void setConfirmPassword(String confirmPassword) {
+        this.confirmPassword = confirmPassword;
+    }
+}
