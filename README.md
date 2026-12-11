@@ -49,23 +49,26 @@ Hibernate 6.3 · Thymeleaf · PostgreSQL · Flyway · Bootstrap 5.3 · Maven
 
 [![Открыть в браузере](https://github.com/codespaces/badge.svg)](https://codespaces.new/wangsuisuis/wangyeqi_TRPO24-3---HR--)
 
-Кнопка ведёт на `https://codespaces.new/wangsuisuis/wangyeqi_TRPO24-3---HR--` — это
-то же самое, что **Code → Codespaces → Create codespace on main**, только одним кликом.
+Кнопка ведёт на `https://codespaces.new/wangsuisuis/wangyeqi_TRPO24-3---HR--` — то же
+самое, что **Code → Codespaces → Create codespace on main**, только одним кликом.
 
 Что происходит дальше:
 
-1. GitHub собирает контейнер (`.devcontainer`): Java 17 + PostgreSQL, около 3–5 минут
-   при первом запуске.
-2. Автоматически выполняется `./mvnw package`, затем `./mvnw spring-boot:run`
-   (`postCreateCommand` и `postStartCommand` в `.devcontainer/devcontainer.json`).
-3. Порт **8080** объявлен публичным, поэтому браузер сам откроет приложение по адресу
+1. GitHub собирает контейнер из `.devcontainer` — образ Java 17, около 1–2 минут.
+2. `postCreateCommand` запускает `.devcontainer/setup.sh`: ставит PostgreSQL внутрь
+   контейнера, создаёт базу `hrmini` и пользователя `hrmini`, затем собирает проект
+   через `sh mvnw package` (Maven скачивается wrapper-ом).
+3. `postStartCommand` запускает `.devcontainer/start.sh`: поднимает PostgreSQL и
+   приложение (`mvnw spring-boot:run`). Первый запуск занимает 4–6 минут из-за
+   установки пакетов и скачивания зависимостей.
+4. Порт **8080** объявлен публичным, поэтому браузер сам откроет приложение по адресу
    `https://<имя-codespace>-8080.app.github.dev`.
 
-Вход в приложение: `hr / 123` (менеджер по кадрам) или `admin / 123` (администратор).
+Вход: `hr / 123` (менеджер по кадрам) или `admin / 123` (администратор).
 
 Если вкладка **Ports** открылась с пометкой Private (зависит от настроек аккаунта),
 правый клик по строке 8080 → **Port Visibility** → **Public** — после этого ссылку
-можно отправлять любому человеку.
+можно отправлять любому человеку. Лог приложения — `/tmp/app.log`.
 
 Ограничения бесплатного тарифа: ссылка живёт, пока запущен Codespace; через 30 минут
 простоя он останавливается, и адрес перестаёт отвечать. После следующего запуска
