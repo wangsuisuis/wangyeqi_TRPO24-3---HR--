@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="field(name, label, type, width)" th:class="${width}">
+<label class="form-label" th:for="${name}" th:text="${label}">Поле</label>
+<input class="form-control" th:id="${name}" th:type="${type}" th:field="*{__${name}__}"
+       th:classappend="${#fields.hasErrors(name)}?'is-invalid':''"/>
+<div class="invalid-feedback" th:if="${#fields.hasErrors(name)}" th:errors="*{__${name}__}">Ошибка</div>
+</div>
+</body></html>

@@ -1,46 +1,38 @@
 package com.example.hrmini;
 
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jakarta.validation.Valid;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.NoSuchElementException;
 
 /**
- * Контроллер справочника сотрудников: просмотр, поиск, сортировка,
- * постраничный вывод, создание, редактирование и удаление записей.
+ * Справочник сотрудников: список, поиск, сортировка, постраничный вывод и
+ * изменение карточек. Правила вынесены в {@link EmployeeService}; контроллер
+ * готовит модель и ссылки для шаблонов.
  */
 @Controller
 public class MainController {
 
-    /** Белый список полей сортировки: исключает подстановку произвольного выражения. */
-    private static final Map<String, String> SORTABLE = new LinkedHashMap<>();
-
-    static {
-        SORTABLE.put("lastName", "lastName");
-        SORTABLE.put("firstName", "firstName");
-        SORTABLE.put("position", "position");
-        SORTABLE.put("hireDate", "hireDate");
-        SORTABLE.put("department", "department.name");
-    }
-
     private static final int PAGE_SIZE = 5;
 
-    private final EmployeeRepository repo;
-    private final DepartmentRepository deptRepo;
+    private final EmployeeService employeeService;
+    private final DepartmentRepository departmentRepository;
 
-    public MainController(EmployeeRepository repo, DepartmentRepository deptRepo) {
-        this.repo = repo;
-        this.deptRepo = deptRepo;
+    public MainController(EmployeeService employeeService, DepartmentRepository departmentRepository) {
+        this.employeeService = employeeService;
+        this.departmentRepository = departmentRepository;
     }
 
     @GetMapping("/")
@@ -58,110 +50,95 @@ public class MainController {
         return "about";
     }
 
-    /**
-     * Список сотрудников с поиском, сортировкой и пагинацией.
-     * Некорректные параметры (страница вне диапазона, неизвестное поле сортировки)
-     * не приводят к ошибке — подставляются значения по умолчанию.
-     */
+    /** Список сотрудников; некорректные параметры приводятся к допустимым. */
     @GetMapping("/employees")
     public String list(@RequestParam(required = false) String q,
                        @RequestParam(defaultValue = "lastName") String sort,
                        @RequestParam(defaultValue = "asc") String dir,
                        @RequestParam(defaultValue = "0") int page,
                        Model model) {
-
-        String sortField = SORTABLE.getOrDefault(sort, "lastName");
         Sort.Direction direction = "desc".equalsIgnoreCase(dir) ? Sort.Direction.DESC : Sort.Direction.ASC;
+        int safePage = Math.max(page, 0);
 
-        if (page < 0) {
-            page = 0;
+        Page<Employee> result = employeeService.page(q, sort, direction, safePage, PAGE_SIZE);
+        if (safePage > 0 && result.isEmpty() && result.getTotalPages() > 0) {
+            safePage = result.getTotalPages() - 1;
+            result = employeeService.page(q, sort, direction, safePage, PAGE_SIZE);
         }
 
-        PageRequest pageable = PageRequest.of(page, PAGE_SIZE, Sort.by(direction, sortField));
-        Page<Employee> employeePage = (q == null || q.isBlank())
-                ? repo.findAll(pageable)
-                : repo.search(q.trim(), pageable);
-
-        // Если запрошена страница за пределами диапазона — показываем последнюю непустую
-        if (page > 0 && employeePage.isEmpty() && employeePage.getTotalPages() > 0) {
-            page = Math.max(0, employeePage.getTotalPages() - 1);
-            pageable = PageRequest.of(page, PAGE_SIZE, Sort.by(direction, sortField));
-            employeePage = (q == null || q.isBlank()) ? repo.findAll(pageable) : repo.search(q.trim(), pageable);
-        }
-
-        model.addAttribute("employees", employeePage.getContent());
-        model.addAttribute("currentPage", page);
-        model.addAttribute("totalPages", employeePage.getTotalPages());
-        model.addAttribute("totalItems", employeePage.getTotalElements());
+        model.addAttribute("employees", result.getContent());
+        model.addAttribute("currentPage", safePage);
+        model.addAttribute("totalPages", result.getTotalPages());
+        model.addAttribute("totalItems", result.getTotalElements());
         model.addAttribute("q", q);
-        model.addAttribute("sort", SORTABLE.containsKey(sort) ? sort : "lastName");
+        model.addAttribute("sort", sort);
         model.addAttribute("dir", direction == Sort.Direction.DESC ? "desc" : "asc");
+        model.addAttribute("columns", columns(q, sort, direction));
         return "employees";
     }
 
     @GetMapping("/employees/new")
     public String createForm(Model model) {
         model.addAttribute("employee", new Employee());
-        model.addAttribute("departments", deptRepo.findAll());
+        model.addAttribute("departments", departmentRepository.findAll());
         return "employee-form";
     }
 
-    /**
-     * Создание новой записи либо сохранение изменений существующей.
-     * Подразделение принимается отдельным параметром departmentId:
-     * так пустой выбор корректно превращается в null, без «пустого» объекта Department.
-     */
     @PostMapping("/employees")
     public String save(@Valid @ModelAttribute("employee") Employee employee,
                        BindingResult binding,
                        @RequestParam(required = false) Long departmentId,
                        Model model,
                        RedirectAttributes ra) {
-
         if (binding.hasErrors()) {
-            model.addAttribute("departments", deptRepo.findAll());
+            model.addAttribute("departments", departmentRepository.findAll());
             return "employee-form";
         }
-
-        if (departmentId != null) {
-            Department department = deptRepo.findById(departmentId)
-                    .orElseThrow(() -> new NoSuchElementException("Подразделение не найдено: " + departmentId));
-            employee.setDepartment(department);
-        } else {
-            employee.setDepartment(null);
-        }
-
-        boolean isNew = employee.getId() == null;
-        repo.save(employee);
-
+        boolean created = employeeService.save(employee, departmentId);
         ra.addFlashAttribute("successMessage",
-                isNew ? "Сотрудник успешно добавлен" : "Данные сотрудника сохранены");
+                created ? "Сотрудник успешно добавлен" : "Данные сотрудника сохранены");
         return "redirect:/employees";
     }
 
     @GetMapping("/employees/{id}/edit")
     public String edit(@PathVariable Long id, Model model) {
-        Employee employee = repo.findById(id)
-                .orElseThrow(() -> new NoSuchElementException("Сотрудник не найден: " + id));
-        model.addAttribute("employee", employee);
-        model.addAttribute("departments", deptRepo.findAll());
+        model.addAttribute("employee", employeeService.get(id));
+        model.addAttribute("departments", departmentRepository.findAll());
         return "employee-form";
     }
 
     @PostMapping("/employees/{id}/delete")
     public String delete(@PathVariable Long id) {
-        if (!repo.existsById(id)) {
-            throw new NoSuchElementException("Сотрудник не найден: " + id);
-        }
-        repo.deleteById(id);
+        employeeService.delete(id);
         return "redirect:/employees";
     }
 
-    /** Список подразделений (справочник) — только просмотр. */
     @GetMapping("/departments")
     public String departments(Model model) {
-        List<Department> departments = deptRepo.findAll();
-        model.addAttribute("departments", departments);
+        model.addAttribute("departments", departmentRepository.findAll());
         return "departments";
+    }
+
+    /** Колонки таблицы: подпись, ключ сортировки, ссылка и текущее направление. */
+    private List<Map<String, String>> columns(String q, String sort, Sort.Direction direction) {
+        List<Map<String, String>> columns = new java.util.ArrayList<>();
+        columns.add(column("lastName", "ФИО", q, sort, direction));
+        columns.add(column("position", "Должность", q, sort, direction));
+        columns.add(column("department", "Подразделение", q, sort, direction));
+        columns.add(column("hireDate", "Дата приёма", q, sort, direction));
+        return columns;
+    }
+
+    private Map<String, String> column(String key, String title, String q, String sort,
+                                       Sort.Direction direction) {
+        boolean active = key.equals(sort);
+        boolean ascending = direction != Sort.Direction.DESC;
+        String nextDir = active && ascending ? "desc" : "asc";
+        Map<String, String> column = new LinkedHashMap<>();
+        column.put("key", key);
+        column.put("title", title);
+        column.put("url", "/employees?q=" + (q == null ? "" : q) + "&sort=" + key + "&dir=" + nextDir);
+        column.put("mark", active ? (ascending ? "▲" : "▼") : "↕");
+        return column;
     }
 }

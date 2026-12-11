@@ -1,0 +1,62 @@
+package com.example.hrmini;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Расчёт сводных показателей для страницы статистики.
+ */
+@Service
+public class StatisticsService {
+
+    /** Строка отчёта «подразделение — численность — доля от максимума». */
+    public record DepartmentStat(String name, long count, int percent) {
+    }
+
+    /** Готовый набор показателей страницы. */
+    public record Summary(long totalEmployees, long totalDepartments, long totalUsers,
+                          double averageYears, long withoutDepartment, long withoutEmail,
+                          List<DepartmentStat> byDepartment) {
+    }
+
+    private final EmployeeRepository employees;
+    private final DepartmentRepository departments;
+    private final AppUserRepository users;
+
+    public StatisticsService(EmployeeRepository employees, DepartmentRepository departments,
+                             AppUserRepository users) {
+        this.employees = employees;
+        this.departments = departments;
+        this.users = users;
+    }
+
+    @Transactional(readOnly = true)
+    public Summary collect() {
+        List<Employee> all = employees.findAll();
+
+        List<Object[]> grouped = employees.countGroupedByDepartment();
+        long max = grouped.stream().mapToLong(row -> ((Number) row[1]).longValue()).max().orElse(0);
+        List<DepartmentStat> byDepartment = new ArrayList<>();
+        for (Object[] row : grouped) {
+            long count = ((Number) row[1]).longValue();
+            byDepartment.add(new DepartmentStat((String) row[0], count,
+                    max == 0 ? 0 : (int) Math.round(count * 100.0 / max)));
+        }
+
+        double averageYears = all.stream()
+                .filter(e -> e.getHireDate() != null)
+                .mapToInt(e -> e.getYearsOfService() == null ? 0 : e.getYearsOfService())
+                .average()
+                .orElse(0.0);
+        averageYears = Math.round(averageYears * 10) / 10.0;
+
+        long withoutDepartment = all.stream().filter(e -> e.getDepartment() == null).count();
+        long withoutEmail = all.stream().filter(e -> e.getEmail() == null || e.getEmail().isBlank()).count();
+
+        return new Summary(all.size(), departments.count(), users.count(), averageYears,
+                withoutDepartment, withoutEmail, byDepartment);
+    }
+}

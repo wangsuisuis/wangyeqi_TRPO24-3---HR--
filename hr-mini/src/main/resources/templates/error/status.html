@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${title})}"></head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: navbar}"></div>
+<div class="container text-center" style="max-width: 640px; margin-top: 6vh;">
+<div class="display-1" th:classappend="${code == 404}?'text-secondary':(${code == 403}?'text-warning':'text-danger')" th:text="${code}">500</div>
+<h4 class="mb-3" th:text="${title}">Ошибка</h4>
+<p class="text-muted" th:text="${message}">Описание проблемы</p>
+<a class="btn btn-primary" th:href="@{/employees}">На главную</a>
+</div>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script></body></html>

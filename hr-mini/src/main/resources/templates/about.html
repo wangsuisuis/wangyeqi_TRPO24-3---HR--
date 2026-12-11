@@ -3,69 +3,22 @@
 <head th:replace="~{fragments/layout :: head('Об авторе')}"></head>
 <body class="bg-light">
 <div th:replace="~{fragments/layout :: navbar}"></div>
-
-<div class="container" style="max-width: 760px;">
-    <div class="card shadow-sm">
-        <div class="card-body p-4">
-            <h4 class="card-title mb-1">Об авторе</h4>
-            <p class="text-muted">Курсовая работа по дисциплине «Современные технологии программирования»</p>
-
-            <table class="table table-borderless table-sm mt-3">
-                <tbody>
-                <tr>
-                    <th class="w-25">ФИО</th>
-                    <td>Ван Еци</td>
-                </tr>
-                <tr>
-                    <th>Группа / вуз</th>
-                    <td>ТРПО24-3, Финансовый университет при Правительстве Российской Федерации,
-                        факультет информационных технологий и анализа больших данных</td>
-                </tr>
-                <tr>
-                    <th>Тема работы</th>
-                    <td>Информационно-справочная система отдела кадров предприятия (HR-система)</td>
-                </tr>
-                <tr>
-                    <th>Контактные данные</th>
-                    <td>
-                        <div>Электронная почта: <a href="mailto:248339@edu.fa.ru">248339@edu.fa.ru</a></div>
-                        <div>Телефон: <a href="tel:+79149030141">+7 914 903-01-41</a></div>
-                        <div>Telegram: <a href="https://t.me/Wangxisui" rel="noreferrer">@Wangxisui</a></div>
-                    </td>
-                </tr>
-                <tr>
-                    <th>Опыт работы с технологиями</th>
-                    <td>
-                        Изучаю Java и Spring Framework в рамках дисциплин направления; самостоятельно
-                        разработал учебные проекты на Spring Boot (REST-сервис и веб-приложение с Thymeleaf).
-                        Имею опыт работы с реляционными базами данных (PostgreSQL, MySQL), языком SQL,
-                        ORM Hibernate/JPA, системой контроля версий Git и сборкой Maven.
-                        Дополнительно знаком с JavaScript и CSS-фреймворком Bootstrap.
-                    </td>
-                </tr>
-                <tr>
-                    <th>Даты выполнения работы</th>
-                    <td>Начало: 01.11.2026 &nbsp;—&nbsp; завершение: 25.12.2026</td>
-                </tr>
-                <tr>
-                    <th>Использованные технологии</th>
-                    <td>Java 17, Spring Boot 3.2 (Spring MVC, Spring Data JPA, Spring Security),
-                        Hibernate, Thymeleaf, PostgreSQL, Bootstrap 5, Maven</td>
-                </tr>
-                </tbody>
-            </table>
-
-            <div class="alert alert-secondary mb-0">
-                <strong>О системе.</strong> Приложение автоматизирует ведение справочника сотрудников
-                предприятия: хранение карточек сотрудников и подразделений, поиск, сортировку,
-                постраничный вывод, формирование статистики, а также разграничение прав доступа
-                между менеджером по кадрам и администратором.
-            </div>
-        </div>
-    </div>
-</div>
-
+<div class="container" style="max-width: 760px;"><div class="card shadow-sm"><div class="card-body p-4">
+<h4 class="card-title mb-1">Об авторе</h4>
+<p class="text-muted">Курсовая работа по дисциплине «Современные технологии программирования»</p>
+<table class="table table-borderless table-sm mt-3"><tbody>
+<tr><th class="w-25">ФИО</th><td>Ван Еци</td></tr>
+<tr><th>Группа / вуз</th><td>ТРПО24-3, Финансовый университет при Правительстве Российской Федерации, факультет информационных технологий и анализа больших данных</td></tr>
+<tr><th>Тема работы</th><td>Информационно-справочная система отдела кадров предприятия (HR-система)</td></tr>
+<tr><th>Контактные данные</th><td>
+<div>Электронная почта: <a href="mailto:248339@edu.fa.ru">248339@edu.fa.ru</a></div>
+<div>Телефон: <a href="tel:+79149030141">+7 914 903-01-41</a></div>
+<div>Telegram: <a href="https://t.me/Wangxisui" rel="noreferrer">@Wangxisui</a></div></td></tr>
+<tr><th>Опыт работы с технологиями</th><td>Java и Spring Framework изучаю в рамках дисциплин направления; самостоятельно сделал учебные проекты на Spring Boot (REST-сервис и веб-приложение с Thymeleaf). Работал с PostgreSQL, MySQL, SQL, Hibernate/JPA, Git и Maven; знаком с JavaScript и Bootstrap.</td></tr>
+<tr><th>Даты выполнения работы</th><td>Начало: 01.11.2026 — завершение: 25.12.2026</td></tr>
+<tr><th>Использованные технологии</th><td>Java 17, Spring Boot 3.2 (Spring MVC, Spring Data JPA, Spring Security), Hibernate, Thymeleaf, PostgreSQL, Bootstrap 5, Maven</td></tr>
+</tbody></table>
+<div class="alert alert-secondary mb-0"><strong>О системе.</strong> Приложение автоматизирует ведение справочника сотрудников предприятия: хранение карточек сотрудников и подразделений, поиск, сортировку, постраничный вывод, статистику, а также разграничение прав доступа между менеджером по кадрам и администратором.</div>
+</div></div></div>
 <div th:replace="~{fragments/layout :: footer}"></div>
-<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
-</body>
-</html>
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script></body></html>

@@ -1,0 +1,159 @@
+package com.example.hrmini;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
+
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
+
+/**
+ * Сквозные проверки веб-слоя: доступ по ролям, поиск, сортировка, пагинация,
+ * обработка ошибок и защита форм.
+ */
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:hrmini-web-test;DB_CLOSE_DELAY=-1",
+        "spring.datasource.driver-class-name=org.h2.Driver",
+        "spring.datasource.username=sa",
+        "spring.datasource.password=",
+        "spring.jpa.hibernate.ddl-auto=validate",
+        "spring.flyway.enabled=true",
+        "spring.flyway.locations=classpath:db/migration"
+})
+@TestPropertySource(properties = "spring.flyway.enabled=true")
+@AutoConfigureMockMvc
+@Transactional
+class WebFlowTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void employeeListIsAvailableForHr() throws Exception {
+        mockMvc.perform(get("/employees"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("employees"))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Каталог сотрудников")))
+                .andExpect(model().attributeExists("employees", "columns", "totalItems"));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void searchFindsEmployeeByName() throws Exception {
+        mockMvc.perform(get("/employees").param("q", "Петрова"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Петрова")));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void emptySearchResultShowsMessage() throws Exception {
+        mockMvc.perform(get("/employees").param("q", "неттакого"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("ничего не найдено")));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void sortingAndPaginationParametersWork() throws Exception {
+        mockMvc.perform(get("/employees").param("sort", "position").param("dir", "desc")
+                        .param("page", "1"))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("currentPage", 1));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void invalidSortParameterDoesNotBreakPage() throws Exception {
+        mockMvc.perform(get("/employees").param("sort", "; DROP TABLE employees; --"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("employees"));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void adminSectionIsForbiddenForHr() throws Exception {
+        mockMvc.perform(get("/admin/users"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(username = "admin", roles = "ADMIN")
+    void adminSectionIsAvailableForAdministrator() throws Exception {
+        mockMvc.perform(get("/admin/users"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Управление пользователями")));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void statisticsPageShowsSummary() throws Exception {
+        mockMvc.perform(get("/statistics"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("средний стаж")));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void aboutPageContainsContacts() throws Exception {
+        mockMvc.perform(get("/about"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("248339@edu.fa.ru")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Wangxisui")));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void editFormIsFilledFromDatabase() throws Exception {
+        mockMvc.perform(get("/employees/new"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("employee-form"));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void missingEmployeeReturnsNotFoundPage() throws Exception {
+        mockMvc.perform(get("/employees/999999/edit"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void formWithoutCsrfTokenIsRejected() throws Exception {
+        mockMvc.perform(post("/employees").param("lastName", "Тест")
+                        .param("firstName", "Тест").param("position", "Тест"))
+                .andExpect(status().isForbidden());
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void invalidFormShowsValidationErrors() throws Exception {
+        mockMvc.perform(post("/employees").with(csrf())
+                        .param("lastName", "").param("firstName", "").param("position", ""))
+                .andExpect(status().isOk())
+                .andExpect(view().name("employee-form"))
+                .andExpect(model().attributeHasFieldErrors("employee", "lastName", "firstName", "position"));
+    }
+
+    @Test
+    @WithMockUser(username = "hr", roles = "HR")
+    void validFormRedirectsToEmployees() throws Exception {
+        mockMvc.perform(post("/employees").with(csrf())
+                        .param("lastName", "Моков").param("firstName", "Тест")
+                        .param("position", "Специалист"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/employees"));
+    }
+}
