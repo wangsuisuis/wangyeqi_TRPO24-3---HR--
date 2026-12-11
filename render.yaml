@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: hr-mini
+    runtime: docker
+    plan: free
+    dockerfilePath: ./hr-mini/Dockerfile
+    dockerContext: ./hr-mini
+    healthCheckPath: /login
+    envVars:
+      - key: POSTGRES_HOST
+        fromDatabase:
+          name: hrmini-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: hrmini-db
+          property: port
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: hrmini-db
+          property: database
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: hrmini-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: hrmini-db
+          property: password
+
+databases:
+  - name: hrmini-db
+    plan: free
+    databaseName: hrmini
+    user: hrmini

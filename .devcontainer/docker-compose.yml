@@ -1,0 +1,18 @@
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/java:17
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces:cached
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/hrmini
+      SPRING_DATASOURCE_USERNAME: hrmini
+      SPRING_DATASOURCE_PASSWORD: hrmini
+    depends_on:
+      - db
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hrmini
+      POSTGRES_USER: hrmini
+      POSTGRES_PASSWORD: hrmini
