@@ -4,6 +4,9 @@
 [![Java](https://img.shields.io/badge/Java-17-orange)](https://openjdk.org/projects/jdk/17/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-brightgreen)](https://spring.io/projects/spring-boot)
 
+**Живая демонстрация:** <https://symmetrical-guacamole-4jp9grjpw9jh5qrx-8080.app.github.dev> — работает, пока запущен Codespace
+(подробности и повторный запуск — в разделе «Открыть в браузере»).
+
 **Нажмите кнопку выше** → GitHub соберёт контейнер с Java и PostgreSQL, запустит
 приложение и через 3–5 минут само откроет его в новой вкладке браузера.
 Ссылка вида `https://<имя>-8080.app.github.dev` работает, пока запущен Codespace.
@@ -73,6 +76,13 @@ Hibernate 6.3 · Thymeleaf · PostgreSQL · Flyway · Bootstrap 5.3 · Maven
 Ограничения бесплатного тарифа: ссылка живёт, пока запущен Codespace; через 30 минут
 простоя он останавливается, и адрес перестаёт отвечать. После следующего запуска
 приложение поднимется само, адрес останется прежним.
+
+### Живая ссылка на текущий запуск
+
+<https://symmetrical-guacamole-4jp9grjpw9jh5qrx-8080.app.github.dev>
+
+Адрес одноразовый: он живёт, пока запущен Codespace, и меняется при пересоздании
+контейнера. Для проверки работы достаточно открыть ссылку и войти `hr / 123`.
 
 ### Render — постоянная ссылка
 
