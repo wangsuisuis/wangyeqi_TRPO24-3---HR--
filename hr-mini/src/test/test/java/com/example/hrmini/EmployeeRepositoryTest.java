@@ -1,0 +1,97 @@
+package com.example.hrmini;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
+import org.springframework.boot.test.autoconfigure.orm.jpa.TestEntityManager;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.test.context.TestPropertySource;
+
+import java.time.LocalDate;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+/**
+ * Проверка поиска и агрегации на уровне доступа к данным.
+ * Используется встроенная H2 и те же миграции Flyway, что и в рабочем профиле.
+ */
+@DataJpaTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:hrmini-repo-test;DB_CLOSE_DELAY=-1",
+        "spring.datasource.driver-class-name=org.h2.Driver",
+        "spring.datasource.username=sa",
+        "spring.datasource.password=",
+        "spring.jpa.hibernate.ddl-auto=validate",
+        "spring.flyway.enabled=true",
+        "spring.flyway.locations=classpath:db/migration"
+})
+@TestPropertySource(properties = "spring.flyway.enabled=true")
+class EmployeeRepositoryTest {
+
+    @Autowired
+    private EmployeeRepository employeeRepository;
+
+    @Autowired
+    private DepartmentRepository departmentRepository;
+
+    @Autowired
+    private TestEntityManager entityManager;
+
+    @Test
+    void searchFindsEmployeeByLastNamePart() {
+        Page<Employee> found = employeeRepository.search("иванов",
+                PageRequest.of(0, 10, Sort.by("lastName")));
+
+        assertThat(found.getTotalElements()).isGreaterThanOrEqualTo(1);
+        assertThat(found.getContent())
+                .anyMatch(e -> e.getLastName().equalsIgnoreCase("Иванов"));
+    }
+
+    @Test
+    void searchMatchesPositionAndDepartment() {
+        Page<Employee> byPosition = employeeRepository.search("программист",
+                PageRequest.of(0, 20));
+        assertThat(byPosition.getTotalElements()).isGreaterThanOrEqualTo(1);
+
+        Page<Employee> byDepartment = employeeRepository.search("бухгалтерия",
+                PageRequest.of(0, 20));
+        assertThat(byDepartment.getTotalElements()).isGreaterThanOrEqualTo(1);
+    }
+
+    @Test
+    void searchReturnsEmptyPageForUnknownQuery() {
+        Page<Employee> found = employeeRepository.search("неттакогосотрудника",
+                PageRequest.of(0, 10));
+        assertThat(found.getTotalElements()).isZero();
+        assertThat(found.getContent()).isEmpty();
+    }
+
+    @Test
+    void countsEmployeesGroupedByDepartment() {
+        assertThat(employeeRepository.countGroupedByDepartment()).isNotEmpty();
+        long total = employeeRepository.count();
+        long grouped = employeeRepository.countGroupedByDepartment().stream()
+                .mapToLong(row -> ((Number) row[1]).longValue())
+                .sum();
+        assertThat(grouped).isEqualTo(total);
+    }
+
+    @Test
+    void savesNewEmployeeWithDepartment() {
+        Department department = departmentRepository.findByNameIgnoreCase("Отдел кадров").orElseThrow();
+
+        Employee employee = new Employee();
+        employee.setLastName("Проверкин");
+        employee.setFirstName("Тест");
+        employee.setPosition("Специалист");
+        employee.setHireDate(LocalDate.of(2024, 1, 15));
+        employee.setDepartment(department);
+        entityManager.persistAndFlush(employee);
+        entityManager.clear();
+
+        Employee saved = employeeRepository.findById(employee.getId()).orElseThrow();
+        assertThat(saved.getDepartment().getName()).isEqualTo("Отдел кадров");
+        assertThat(saved.getFullName()).isEqualTo("Проверкин Тест");
+    }
+}
