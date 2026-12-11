@@ -7,7 +7,8 @@
   "portsAttributes": {
     "8080": {
       "label": "HR-Справочник",
-      "onAutoForward": "openPreview"
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
     }
   },
   "postCreateCommand": "cd /workspaces/hr-mini && chmod +x mvnw && ./mvnw -q -B -DskipTests package",

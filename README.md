@@ -1,5 +1,13 @@
 # HR-Справочник — информационно-справочная система отдела кадров
 
+[![Открыть в браузере](https://github.com/codespaces/badge.svg)](https://codespaces.new/wangsuisuis/wangyeqi_TRPO24-3---HR--)
+[![Java](https://img.shields.io/badge/Java-17-orange)](https://openjdk.org/projects/jdk/17/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-brightgreen)](https://spring.io/projects/spring-boot)
+
+**Нажмите кнопку выше** → GitHub соберёт контейнер с Java и PostgreSQL, запустит
+приложение и через 3–5 минут само откроет его в новой вкладке браузера.
+Ссылка вида `https://<имя>-8080.app.github.dev` работает, пока запущен Codespace.
+
 Курсовая работа по дисциплине «Современные технологии программирования».
 Студент: **Ван Еци**, группа **ТРПО24-3**, руководитель: **Цыренов Д.Г.**
 
@@ -12,7 +20,8 @@
 | Путь | Что внутри |
 |---|---|
 | [`hr-mini/`](hr-mini) | исходный код приложения (Spring Boot 3.2, Java 17, Maven) |
-| [`docs/`](docs) | пояснительная записка (PDF и DOCX), презентация, материалы к защите |
+| [`.devcontainer/`](.devcontainer) | запуск приложения одной кнопкой в Codespaces |
+| [`render.yaml`](render.yaml) | развёртывание на Render (Docker + PostgreSQL) |
 | [`screenshots/`](screenshots) | скриншоты интерфейса |
 | [`figures/`](figures) | схемы: архитектура, ER-модель, диаграмма классов, варианты использования |
 
@@ -36,30 +45,27 @@ Hibernate 6.3 · Thymeleaf · PostgreSQL · Flyway · Bootstrap 5.3 · Maven
 
 ## Открыть в браузере
 
-### Codespaces — запуск прямо из GitHub
+### Одна кнопка: Codespaces
 
-В репозитории есть `.devcontainer`: контейнер с Java 17 и PostgreSQL, Maven подтягивается
-через `./mvnw`. Порядок:
+[![Открыть в браузере](https://github.com/codespaces/badge.svg)](https://codespaces.new/wangsuisuis/wangyeqi_TRPO24-3---HR--)
 
-1. На странице репозитория — зелёная кнопка **Code** → вкладка **Codespaces** →
-   **Create codespace on main**.
-2. Дождаться сборки контейнера (первый запуск 3–5 минут). Затем автоматически
-   выполнится `./mvnw package`, поднимется PostgreSQL и стартует приложение.
-3. Открыть вкладку **Ports** (внизу рядом с Terminal), найти порт **8080** и нажать
-   на значок открытия в браузере. Адрес будет вида
+Кнопка ведёт на `https://codespaces.new/wangsuisuis/wangyeqi_TRPO24-3---HR--` — это
+то же самое, что **Code → Codespaces → Create codespace on main**, только одним кликом.
+
+Что происходит дальше:
+
+1. GitHub собирает контейнер (`.devcontainer`): Java 17 + PostgreSQL, около 3–5 минут
+   при первом запуске.
+2. Автоматически выполняется `./mvnw package`, затем `./mvnw spring-boot:run`
+   (`postCreateCommand` и `postStartCommand` в `.devcontainer/devcontainer.json`).
+3. Порт **8080** объявлен публичным, поэтому браузер сам откроет приложение по адресу
    `https://<имя-codespace>-8080.app.github.dev`.
 
-Чтобы ссылку мог открыть любой человек (например, преподаватель), порт нужно сделать
-публичным: **Ports → правый клик по 8080 → Port Visibility → Public**. Ссылка живёт,
-пока запущен Codespace; после остановки контейнера она перестаёт отвечать.
+Вход в приложение: `hr / 123` (менеджер по кадрам) или `admin / 123` (администратор).
 
-Локальный запуск в Codespaces, если нужно вручную:
-
-```bash
-cd hr-mini
-./mvnw package -DskipTests
-./mvnw spring-boot:run
-```
+Ограничения бесплатного тарифа: ссылка живёт, пока запущен Codespace; через 30 минут
+простоя он останавливается, и адрес перестаёт отвечать. После следующего запуска
+приложение поднимется само, адрес останется прежним.
 
 ### Render — постоянная ссылка
 
