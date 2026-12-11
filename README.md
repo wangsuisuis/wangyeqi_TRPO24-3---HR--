@@ -77,6 +77,25 @@ Flyway применяет миграции `V1–V4`, Hibernate работает
 java -jar target/hr-mini-0.0.1-SNAPSHOT.jar --spring.profiles.active=h2
 ```
 
+## Запуск в Docker
+
+Образ собирается из `hr-mini/Dockerfile` (Maven внутри, на выходе JRE 17). Приложение
+и база поднимаются двумя контейнерами в одной сети:
+
+```bash
+docker build -t hr-mini hr-mini
+docker network create hrnet
+docker run -d --name hr-db --network hrnet \
+  -e POSTGRES_DB=hrmini -e POSTGRES_USER=hrmini -e POSTGRES_PASSWORD=hrmini postgres:16-alpine
+docker run -d --name hr-app --network hrnet -p 8080:8080 \
+  -e POSTGRES_HOST=hr-db hr-mini
+```
+
+Через полминуты приложение доступно на <http://localhost:8080/login>: Flyway сам
+создаёт схему и демонстрационные данные. Конфигурация подключения передаётся
+переменными `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`,
+`POSTGRES_PASSWORD` — их же использует Render (см. `render.yaml`).
+
 Подробности — в [`hr-mini/README.md`](hr-mini/README.md).
 
 ## Учётные записи для проверки
