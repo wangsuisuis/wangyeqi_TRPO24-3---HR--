@@ -1,8 +1,6 @@
 {
   "name": "HR-Справочник (Java 17 + PostgreSQL)",
-  "dockerComposeFile": "docker-compose.yml",
-  "service": "app",
-  "workspaceFolder": "/workspaces",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
   "forwardPorts": [8080],
   "portsAttributes": {
     "8080": {
@@ -11,8 +9,13 @@
       "visibility": "public"
     }
   },
-  "postCreateCommand": "cd /workspaces/hr-mini && chmod +x mvnw && ./mvnw -q -B -DskipTests package",
-  "postStartCommand": "cd /workspaces/hr-mini && nohup ./mvnw -q spring-boot:run > /tmp/app.log 2>&1 &",
+  "containerEnv": {
+    "SPRING_DATASOURCE_URL": "jdbc:postgresql://localhost:5432/hrmini",
+    "SPRING_DATASOURCE_USERNAME": "hrmini",
+    "SPRING_DATASOURCE_PASSWORD": "hrmini"
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
   "customizations": {
     "vscode": {
       "extensions": ["vscjava.vscode-java-pack"]
