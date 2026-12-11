@@ -36,20 +36,37 @@ Hibernate 6.3 · Thymeleaf · PostgreSQL · Flyway · Bootstrap 5.3 · Maven
 
 ## Открыть в браузере
 
-**Вариант 1 — Codespaces (запуск прямо из GitHub).**
-Кнопка **Code → Codespaces → Create codespace on main**. Контейнер соберёт проект,
-поднимет PostgreSQL и запустит приложение; порт 8080 откроется как ссылка вида
-`https://<имя>-8080.app.github.dev`. Файл настроек — `.devcontainer/devcontainer.json`.
+### Codespaces — запуск прямо из GitHub
 
-**Вариант 2 — публичная ссылка на Render (без аккаунта GitHub у проверяющего).**
+В репозитории есть `.devcontainer`: контейнер с Java 17 и PostgreSQL, Maven подтягивается
+через `./mvnw`. Порядок:
+
+1. На странице репозитория — зелёная кнопка **Code** → вкладка **Codespaces** →
+   **Create codespace on main**.
+2. Дождаться сборки контейнера (первый запуск 3–5 минут). Затем автоматически
+   выполнится `./mvnw package`, поднимется PostgreSQL и стартует приложение.
+3. Открыть вкладку **Ports** (внизу рядом с Terminal), найти порт **8080** и нажать
+   на значок открытия в браузере. Адрес будет вида
+   `https://<имя-codespace>-8080.app.github.dev`.
+
+Чтобы ссылку мог открыть любой человек (например, преподаватель), порт нужно сделать
+публичным: **Ports → правый клик по 8080 → Port Visibility → Public**. Ссылка живёт,
+пока запущен Codespace; после остановки контейнера она перестаёт отвечать.
+
+Локальный запуск в Codespaces, если нужно вручную:
+
+```bash
+cd hr-mini
+./mvnw package -DskipTests
+./mvnw spring-boot:run
+```
+
+### Render — постоянная ссылка
+
 В корне лежит `render.yaml`: веб-сервис на Docker плюс бесплатная база PostgreSQL.
-Развёртывание:
-
-1. зайти на [render.com](https://render.com) под своим GitHub-аккаунтом;
-2. **New → Blueprint**, выбрать этот репозиторий — Render прочитает `render.yaml`
-   и создаст сервис и базу;
-3. через несколько минут сервис получит адрес вида `https://hr-mini-xxxx.onrender.com`,
-   его и можно отправлять проверяющему.
+Развёртывание: [render.com](https://render.com) под своим GitHub-аккаунтом →
+**New → Blueprint** → выбрать репозиторий → **Apply**. Через несколько минут сервис
+получит адрес вида `https://hr-mini-xxxx.onrender.com`.
 
 Бесплатный тариф засыпает после 15 минут простоя: первый запрос после паузы
 занимает около минуты. Схему и демонстрационные данные Flyway создаёт сам при
@@ -57,12 +74,13 @@ Hibernate 6.3 · Thymeleaf · PostgreSQL · Flyway · Bootstrap 5.3 · Maven
 
 ## Быстрый старт
 
-Нужны JDK 17, Maven 3.9 и PostgreSQL 14+.
+Нужны JDK 17, Maven 3.9 и PostgreSQL 14+ (Maven можно не ставить — в проекте есть
+wrapper `./mvnw`).
 
 ```bash
 docker compose -f hr-mini/docker-compose.yml up -d   # поднять PostgreSQL
 cd hr-mini
-mvn clean package
+./mvnw clean package
 java -jar target/hr-mini-0.0.1-SNAPSHOT.jar
 ```
 

@@ -10,8 +10,8 @@
       "onAutoForward": "openPreview"
     }
   },
-  "postCreateCommand": "cd /workspaces/hr-mini && mvn -q -B -DskipTests package",
-  "postStartCommand": "cd /workspaces/hr-mini && nohup mvn -q spring-boot:run > /tmp/app.log 2>&1 &",
+  "postCreateCommand": "cd /workspaces/hr-mini && chmod +x mvnw && ./mvnw -q -B -DskipTests package",
+  "postStartCommand": "cd /workspaces/hr-mini && nohup ./mvnw -q spring-boot:run > /tmp/app.log 2>&1 &",
   "customizations": {
     "vscode": {
       "extensions": ["vscjava.vscode-java-pack"]
