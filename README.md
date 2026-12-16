@@ -27,6 +27,7 @@
 | [`render.yaml`](render.yaml) | развёртывание на Render (Docker + PostgreSQL) |
 | [`screenshots/`](screenshots) | скриншоты интерфейса |
 | [`figures/`](figures) | схемы: архитектура, ER-модель, диаграмма классов, варианты использования |
+| [`docs/`](docs) | презентация к защите (PPTX и PDF) |
 
 ## Презентация к защите
 
