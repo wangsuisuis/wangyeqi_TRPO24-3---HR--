@@ -11,14 +11,17 @@ import java.util.List;
 public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
     /**
-     * Поиск по всем отображаемым атрибутам сотрудника: ФИО, должность, подразделение.
-     * Параметры передаются через :q (именованные), поэтому SQL-инъекция невозможна.
+     * Поиск по отображаемым атрибутам сотрудника: ФИО (в том числе целиком),
+     * должность, подразделение. Параметры передаются через :q (именованные),
+     * поэтому SQL-инъекция невозможна.
      */
     @Query(value = """
             select e from Employee e left join e.department d
             where lower(e.lastName)  like lower(concat('%', :q, '%'))
                or lower(e.firstName) like lower(concat('%', :q, '%'))
                or lower(coalesce(e.middleName, '')) like lower(concat('%', :q, '%'))
+               or lower(concat(concat(e.lastName, ' '), concat(e.firstName, concat(' ', coalesce(e.middleName, '')))))
+                    like lower(concat('%', :q, '%'))
                or lower(e.position)  like lower(concat('%', :q, '%'))
                or lower(coalesce(d.name, '')) like lower(concat('%', :q, '%'))
             """,
@@ -27,6 +30,8 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
             where lower(e.lastName)  like lower(concat('%', :q, '%'))
                or lower(e.firstName) like lower(concat('%', :q, '%'))
                or lower(coalesce(e.middleName, '')) like lower(concat('%', :q, '%'))
+               or lower(concat(concat(e.lastName, ' '), concat(e.firstName, concat(' ', coalesce(e.middleName, '')))))
+                    like lower(concat('%', :q, '%'))
                or lower(e.position)  like lower(concat('%', :q, '%'))
                or lower(coalesce(d.name, '')) like lower(concat('%', :q, '%'))
             """)

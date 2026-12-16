@@ -46,6 +46,13 @@ class EmployeeRepositoryTest {
         assertThat(found.getTotalElements()).isGreaterThanOrEqualTo(1);
         assertThat(found.getContent())
                 .anyMatch(e -> e.getLastName().equalsIgnoreCase("Иванов"));
+
+        // поиск по ФИО целиком тоже должен срабатывать
+        Page<Employee> byFullName = employeeRepository.search("Григорьева Светлана Петровна",
+                PageRequest.of(0, 10));
+        assertThat(byFullName.getTotalElements()).isGreaterThanOrEqualTo(1);
+        assertThat(byFullName.getContent())
+                .anyMatch(e -> e.getFullName().equalsIgnoreCase("Григорьева Светлана Петровна"));
     }
 
     @Test
