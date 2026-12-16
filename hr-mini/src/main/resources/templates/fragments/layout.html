@@ -2,33 +2,35 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:fragment="head(pageTitle)">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title th:text="${pageTitle} + ' — HR-Справочник'">HR-Справочник</title>
+<title th:text="#{__${pageTitle}__} + ' — ' + #{app.name}">HR-Справочник</title>
 <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"><link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
 <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark mb-4"><div class="container">
-<a class="navbar-brand" th:href="@{/employees}">HR-Справочник</a>
+<a class="navbar-brand" th:href="@{/employees}" th:text="#{app.name}">HR-Справочник</a>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
 <div class="collapse navbar-collapse" id="mainNav">
 <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" th:href="@{/employees}">Сотрудники</a></li>
-<li class="nav-item"><a class="nav-link" th:href="@{/departments}">Подразделения</a></li>
-<li class="nav-item"><a class="nav-link" th:href="@{/statistics}">Статистика</a></li>
-<li class="nav-item"><a class="nav-link" th:href="@{/about}">Об авторе</a></li>
-<li class="nav-item" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/admin/users}">Пользователи</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/employees}" th:text="#{nav.employees}">Сотрудники</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/departments}" th:text="#{nav.departments}">Подразделения</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/statistics}" th:text="#{nav.statistics}">Статистика</a></li>
+<li class="nav-item"><a class="nav-link" th:href="@{/about}" th:text="#{nav.about}">Об авторе</a></li>
+<li class="nav-item" sec:authorize="hasRole('ADMIN')"><a class="nav-link" th:href="@{/admin/users}" th:text="#{nav.users}">Пользователи</a></li>
 </ul>
-<ul class="navbar-nav">
+<ul class="navbar-nav align-items-center">
+<li class="nav-item"><a class="nav-link px-1" th:href="'?lang=ru'">RU</a></li>
+<li class="nav-item"><a class="nav-link px-1" th:href="'?lang=zh'">中文</a></li>
 <li class="nav-item"><span class="navbar-text me-3"><span sec:authentication="name">user</span>
 <span class="badge bg-secondary ms-1" sec:authorize="hasRole('ADMIN')">ADMIN</span>
 <span class="badge bg-info text-dark ms-1" sec:authorize="hasRole('HR')">HR</span></span></li>
-<li class="nav-item"><form th:action="@{/logout}" method="post" class="d-inline"><button type="submit" class="btn btn-sm btn-outline-light">Выйти</button></form></li>
+<li class="nav-item"><form th:action="@{/logout}" method="post" class="d-inline"><button type="submit" class="btn btn-sm btn-outline-light" th:text="#{nav.logout}">Выйти</button></form></li>
 </ul></div></div></nav>
 <div th:fragment="messages" class="container">
 <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show" role="alert">
-<span th:text="${successMessage}">Готово</span><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button></div>
+<span th:text="${successMessage}">Готово</span><button type="button" class="btn-close" data-bs-dismiss="alert" th:attr="aria-label=#{common.close}"></button></div>
 <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show" role="alert">
-<span th:text="${errorMessage}">Ошибка</span><button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button></div>
+<span th:text="${errorMessage}">Ошибка</span><button type="button" class="btn-close" data-bs-dismiss="alert" th:attr="aria-label=#{common.close}"></button></div>
 </div>
 <footer th:fragment="footer" class="container text-muted small mt-5 mb-4"><hr>
-<p class="mb-0">Информационно-справочная система отдела кадров предприятия — курсовая работа, Ван Еци, группа ТРПО24-3, 2026 г.</p></footer>
+<p class="mb-0" th:text="#{footer.text}">Информационно-справочная система отдела кадров предприятия — курсовая работа, Ван Еци, группа ТРПО24-3, 2026 г.</p></footer>
 </body></html>

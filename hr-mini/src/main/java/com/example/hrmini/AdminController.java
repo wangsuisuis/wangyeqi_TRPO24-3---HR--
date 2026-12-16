@@ -1,5 +1,7 @@
 package com.example.hrmini;
 
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,10 +21,18 @@ public class AdminController {
 
     private final AppUserRepository userRepository;
     private final EmployeeRepository employeeRepository;
+    private final MessageSource messages;
 
-    public AdminController(AppUserRepository userRepository, EmployeeRepository employeeRepository) {
+    public AdminController(AppUserRepository userRepository, EmployeeRepository employeeRepository,
+                           MessageSource messages) {
         this.userRepository = userRepository;
         this.employeeRepository = employeeRepository;
+        this.messages = messages;
+    }
+
+    /** Текст сообщения на языке текущего пользователя. */
+    private String message(String code, Object... args) {
+        return messages.getMessage(code, args, LocaleContextHolder.getLocale());
     }
 
     @GetMapping("/users")
@@ -45,19 +55,19 @@ public class AdminController {
                 .orElseThrow(() -> new java.util.NoSuchElementException("Пользователь не найден: " + id));
 
         if (user.getUsername().equalsIgnoreCase(authentication.getName()) && role != Role.ADMIN) {
-            ra.addFlashAttribute("errorMessage", "Нельзя понизить собственную роль администратора");
+            ra.addFlashAttribute("errorMessage", message("msg.admin.cannotDemote"));
             return "redirect:/admin/users";
         }
 
         long admins = userRepository.findAll().stream().filter(u -> u.getRole() == Role.ADMIN).count();
         if (user.getRole() == Role.ADMIN && role != Role.ADMIN && admins <= 1) {
-            ra.addFlashAttribute("errorMessage", "В системе должен остаться хотя бы один администратор");
+            ra.addFlashAttribute("errorMessage", message("msg.admin.lastAdmin"));
             return "redirect:/admin/users";
         }
 
         user.setRole(role);
         userRepository.save(user);
-        ra.addFlashAttribute("successMessage", "Роль пользователя " + user.getUsername() + " изменена на " + role);
+        ra.addFlashAttribute("successMessage", message("msg.admin.roleChanged", user.getUsername(), role));
         return "redirect:/admin/users";
     }
 
@@ -70,13 +80,13 @@ public class AdminController {
                 .orElseThrow(() -> new java.util.NoSuchElementException("Пользователь не найден: " + id));
 
         if (user.getUsername().equalsIgnoreCase(authentication.getName())) {
-            ra.addFlashAttribute("errorMessage", "Нельзя заблокировать собственную учётную запись");
+            ra.addFlashAttribute("errorMessage", message("msg.admin.cannotBlockSelf"));
             return "redirect:/admin/users";
         }
 
         user.setEnabled(enabled);
         userRepository.save(user);
-        ra.addFlashAttribute("successMessage", "Учётная запись " + user.getUsername() + (enabled ? " разблокирована" : " заблокирована"));
+        ra.addFlashAttribute("successMessage", message(enabled ? "msg.admin.unblocked" : "msg.admin.blocked", user.getUsername()));
         return "redirect:/admin/users";
     }
 
@@ -88,12 +98,12 @@ public class AdminController {
                 .orElseThrow(() -> new java.util.NoSuchElementException("Пользователь не найден: " + id));
 
         if (user.getUsername().equalsIgnoreCase(authentication.getName())) {
-            ra.addFlashAttribute("errorMessage", "Нельзя удалить собственную учётную запись");
+            ra.addFlashAttribute("errorMessage", message("msg.admin.cannotDeleteSelf"));
             return "redirect:/admin/users";
         }
 
         userRepository.delete(user);
-        ra.addFlashAttribute("successMessage", "Пользователь " + user.getUsername() + " удалён");
+        ra.addFlashAttribute("successMessage", message("msg.admin.deleted", user.getUsername()));
         return "redirect:/admin/users";
     }
 
@@ -104,7 +114,7 @@ public class AdminController {
             throw new java.util.NoSuchElementException("Сотрудник не найден: " + id);
         }
         employeeRepository.deleteById(id);
-        ra.addFlashAttribute("successMessage", "Сотрудник удалён");
+        ra.addFlashAttribute("successMessage", message("msg.employee.deleted"));
         return "redirect:/employees";
     }
 }

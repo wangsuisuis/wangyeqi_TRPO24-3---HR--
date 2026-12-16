@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Подразделения')}"></head>
+<head th:replace="~{fragments/layout :: head('page.departments')}"></head>
 <body class="bg-light">
 <div th:replace="~{fragments/layout :: navbar}"></div>
 <div class="container" style="max-width: 720px;">
-<h4 class="mb-3">Справочник подразделений</h4>
+<h4 class="mb-3" th:text="#{departments.title}">Справочник подразделений</h4>
 <div class="card shadow-sm"><ul class="list-group list-group-flush">
 <li class="list-group-item d-flex justify-content-between" th:each="d : ${departments}">
 <span th:text="${d.name}">Отдел</span><span class="text-muted small">#<span th:text="${d.id}">1</span></span></li>
-<li class="list-group-item text-muted" th:if="${#lists.isEmpty(departments)}">Справочник пуст.</li>
+<li class="list-group-item text-muted" th:if="${#lists.isEmpty(departments)}" th:text="#{departments.empty}">Справочник пуст.</li>
 </ul></div></div>
 <div th:replace="~{fragments/layout :: footer}"></div>
 <script th:src="@{/js/bootstrap.bundle.min.js}"></script></body></html>

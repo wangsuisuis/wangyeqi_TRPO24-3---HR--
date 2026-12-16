@@ -1,6 +1,8 @@
 package com.example.hrmini;
 
 import jakarta.validation.Valid;
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -18,10 +20,13 @@ public class AuthController {
 
     private final AppUserRepository userRepository;
     private final PasswordEncoderHolder encoderHolder;
+    private final MessageSource messages;
 
-    public AuthController(AppUserRepository userRepository, PasswordEncoderHolder encoderHolder) {
+    public AuthController(AppUserRepository userRepository, PasswordEncoderHolder encoderHolder,
+                          MessageSource messages) {
         this.userRepository = userRepository;
         this.encoderHolder = encoderHolder;
+        this.messages = messages;
     }
 
     @GetMapping("/register")
@@ -55,7 +60,8 @@ public class AuthController {
         entity.setEnabled(true);
         userRepository.save(entity);
 
-        ra.addFlashAttribute("successMessage", "Регистрация завершена. Войдите под новым логином.");
+        ra.addFlashAttribute("successMessage", messages.getMessage("msg.register.done", null,
+                LocaleContextHolder.getLocale()));
         return "redirect:/login";
     }
 }

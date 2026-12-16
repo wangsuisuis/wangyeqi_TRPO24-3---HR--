@@ -1,29 +1,29 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Сотрудник')}"></head>
+<head th:replace="~{fragments/layout :: head('page.employee')}"></head>
 <body class="bg-light">
 <div th:replace="~{fragments/layout :: navbar}"></div>
 <div class="container" style="max-width: 640px;"><div class="card shadow-sm"><div class="card-body p-4">
-<h4 class="card-title mb-3" th:text="${employee.id == null ? 'Добавление сотрудника' : 'Редактирование сотрудника'}">Добавление сотрудника</h4>
+<h4 class="card-title mb-3" th:text="${employee.id == null} ? #{form.add} : #{form.edit}">Добавление сотрудника</h4>
 <form id="employee-form" th:action="@{/employees}" th:object="${employee}" method="post" novalidate>
 <input type="hidden" th:field="*{id}">
 <div class="row g-3">
-<div th:replace="~{fragments/forms :: field('lastName','Фамилия *','text','col-md-4')}"></div>
-<div th:replace="~{fragments/forms :: field('firstName','Имя *','text','col-md-4')}"></div>
-<div th:replace="~{fragments/forms :: field('middleName','Отчество','text','col-md-4')}"></div>
-<div th:replace="~{fragments/forms :: field('position','Должность *','text','col-md-6')}"></div>
-<div class="col-md-6"><label class="form-label" for="departmentId">Подразделение</label>
+<div th:replace="~{fragments/forms :: field('lastName','form.lastname','text','col-md-4')}"></div>
+<div th:replace="~{fragments/forms :: field('firstName','form.firstname','text','col-md-4')}"></div>
+<div th:replace="~{fragments/forms :: field('middleName','form.middlename','text','col-md-4')}"></div>
+<div th:replace="~{fragments/forms :: field('position','form.position','text','col-md-6')}"></div>
+<div class="col-md-6"><label class="form-label" for="departmentId" th:text="#{form.department}">Подразделение</label>
 <select class="form-select" id="departmentId" name="departmentId">
-<option value="">— не указано —</option>
+<option value="" th:text="#{form.nodepartment}">— не указано —</option>
 <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}" th:selected="${employee.department != null and employee.department.id == d.id}">Отдел</option>
 </select></div>
-<div th:replace="~{fragments/forms :: field('email','Электронная почта','email','col-md-6')}"></div>
-<div th:replace="~{fragments/forms :: field('phone','Телефон','text','col-md-6')}"></div>
-<div th:replace="~{fragments/forms :: field('hireDate','Дата приёма на работу','date','col-md-6')}"></div>
+<div th:replace="~{fragments/forms :: field('email','form.email','email','col-md-6')}"></div>
+<div th:replace="~{fragments/forms :: field('phone','form.phone','text','col-md-6')}"></div>
+<div th:replace="~{fragments/forms :: field('hireDate','form.hiredate','date','col-md-6')}"></div>
 </div>
-<div class="mt-4"><button class="btn btn-primary" type="submit">Сохранить</button>
-<a class="btn btn-outline-secondary" th:href="@{/employees}">Отмена</a></div>
-<p class="small text-muted mt-3 mb-0">Поля, отмеченные <span class="text-danger">*</span>, обязательны для заполнения.</p>
+<div class="mt-4"><button class="btn btn-primary" type="submit" th:text="#{form.save}">Сохранить</button>
+<a class="btn btn-outline-secondary" th:href="@{/employees}" th:text="#{form.cancel}">Отмена</a></div>
+<p class="small text-muted mt-3 mb-0" th:text="#{form.hint}">Поля, отмеченные *, обязательны для заполнения.</p>
 </form></div></div></div>
 <div th:replace="~{fragments/layout :: footer}"></div>
 <script th:src="@{/js/bootstrap.bundle.min.js}"></script></body></html>

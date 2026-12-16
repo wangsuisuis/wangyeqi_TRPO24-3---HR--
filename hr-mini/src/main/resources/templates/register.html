@@ -1,28 +1,28 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Регистрация')}"></head>
+<head th:replace="~{fragments/layout :: head('page.register')}"></head>
 <body class="bg-light"><div class="container" style="max-width: 520px; margin-top: 6vh;">
 <div class="card shadow-sm"><div class="card-body p-4">
-<h4 class="card-title mb-3">Регистрация</h4>
+<h4 class="card-title mb-3" th:text="#{register.title}">Регистрация</h4>
 <form th:action="@{/register}" th:object="${form}" method="post" novalidate>
-<div class="mb-3"><label for="username" class="form-label">Логин</label>
+<div class="mb-3"><label for="username" class="form-label" th:text="#{login.username}">Логин</label>
 <input class="form-control" th:field="*{username}" id="username" autocomplete="username"
        th:classappend="${#fields.hasErrors('username')}?'is-invalid':''"/>
 <div class="invalid-feedback" th:if="${#fields.hasErrors('username')}" th:errors="*{username}">Ошибка</div></div>
-<div class="mb-3"><label for="fullName" class="form-label">ФИО</label>
+<div class="mb-3"><label for="fullName" class="form-label" th:text="#{register.fullname}">ФИО</label>
 <input class="form-control" th:field="*{fullName}" id="fullName"
        th:classappend="${#fields.hasErrors('fullName')}?'is-invalid':''"/>
 <div class="invalid-feedback" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}">Ошибка</div></div>
-<div class="mb-3"><label for="password" class="form-label">Пароль</label>
+<div class="mb-3"><label for="password" class="form-label" th:text="#{login.password}">Пароль</label>
 <input class="form-control" th:field="*{password}" id="password" type="password"
        th:classappend="${#fields.hasErrors('password')}?'is-invalid':''"/>
 <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Ошибка</div></div>
-<div class="mb-3"><label for="confirmPassword" class="form-label">Повторите пароль</label>
+<div class="mb-3"><label for="confirmPassword" class="form-label" th:text="#{register.confirm}">Повторите пароль</label>
 <input class="form-control" th:field="*{confirmPassword}" id="confirmPassword" type="password"
        th:classappend="${#fields.hasErrors('confirmPassword')}?'is-invalid':''"/>
 <div class="invalid-feedback" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}">Ошибка</div></div>
-<p class="small text-muted">Новый пользователь получает роль «менеджер по кадрам». Повышение до администратора выполняет администратор.</p>
-<button class="btn btn-primary" type="submit">Зарегистрироваться</button>
-<a class="btn btn-link" th:href="@{/login}">Назад ко входу</a></form>
+<p class="small text-muted" th:text="#{register.note}">Новый пользователь получает роль «менеджер по кадрам».</p>
+<button class="btn btn-primary" type="submit" th:text="#{register.submit}">Зарегистрироваться</button>
+<a class="btn btn-link" th:href="@{/login}" th:text="#{register.back}">Назад ко входу</a></form>
 </div></div></div>
 <script th:src="@{/js/bootstrap.bundle.min.js}"></script></body></html>

@@ -1,5 +1,7 @@
 package com.example.hrmini;
 
+import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Controller;
@@ -29,10 +31,13 @@ public class MainController {
 
     private final EmployeeService employeeService;
     private final DepartmentRepository departmentRepository;
+    private final MessageSource messages;
 
-    public MainController(EmployeeService employeeService, DepartmentRepository departmentRepository) {
+    public MainController(EmployeeService employeeService, DepartmentRepository departmentRepository,
+                          MessageSource messages) {
         this.employeeService = employeeService;
         this.departmentRepository = departmentRepository;
+        this.messages = messages;
     }
 
     @GetMapping("/")
@@ -95,8 +100,9 @@ public class MainController {
             return "employee-form";
         }
         boolean created = employeeService.save(employee, departmentId);
-        ra.addFlashAttribute("successMessage",
-                created ? "Сотрудник успешно добавлен" : "Данные сотрудника сохранены");
+        ra.addFlashAttribute("successMessage", messages.getMessage(
+                created ? "msg.employee.created" : "msg.employee.saved", null,
+                LocaleContextHolder.getLocale()));
         return "redirect:/employees";
     }
 
@@ -122,10 +128,10 @@ public class MainController {
     /** Колонки таблицы: подпись, ключ сортировки, ссылка и текущее направление. */
     private List<Map<String, String>> columns(String q, String sort, Sort.Direction direction) {
         List<Map<String, String>> columns = new java.util.ArrayList<>();
-        columns.add(column("lastName", "ФИО", q, sort, direction));
-        columns.add(column("position", "Должность", q, sort, direction));
-        columns.add(column("department", "Подразделение", q, sort, direction));
-        columns.add(column("hireDate", "Дата приёма", q, sort, direction));
+        columns.add(column("lastName", "col.fullname", q, sort, direction));
+        columns.add(column("position", "col.position", q, sort, direction));
+        columns.add(column("department", "col.department", q, sort, direction));
+        columns.add(column("hireDate", "col.hiredate", q, sort, direction));
         return columns;
     }
 

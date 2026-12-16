@@ -25,34 +25,30 @@ public class GlobalExceptionHandler {
             org.springframework.web.servlet.resource.NoResourceFoundException.class})
     public ModelAndView notFound(Exception ex, HttpServletRequest request) {
         log.warn("Запрошенный объект не найден: {} ({})", ex.getMessage(), request.getRequestURI());
-        return page(HttpStatus.NOT_FOUND, "Страница или запись не найдена",
-                "Запрошенная запись не найдена. Возможно, она была удалена.");
+        return page(HttpStatus.NOT_FOUND, "error.404.title", "error.404.message");
     }
 
     /** Недостаточно прав — 403. */
     @ExceptionHandler(AccessDeniedException.class)
     public ModelAndView accessDenied(AccessDeniedException ex, HttpServletRequest request) {
         log.warn("Отказано в доступе: {}", request.getRequestURI());
-        return page(HttpStatus.FORBIDDEN, "Доступ запрещён",
-                "У вашей роли нет прав на выполнение этой операции. Обратитесь к администратору.");
+        return page(HttpStatus.FORBIDDEN, "error.403.title", "error.403.message");
     }
 
     /** Любая непредвиденная ошибка — 500 без стека в браузере. */
     @ExceptionHandler(Exception.class)
     public ModelAndView serverError(Exception ex, HttpServletRequest request) {
         log.error("Необработанная ошибка при обработке {}", request.getRequestURI(), ex);
-        return page(HttpStatus.INTERNAL_SERVER_ERROR, "Внутренняя ошибка сервера",
-                "При обработке запроса произошла ошибка. Попробуйте повторить действие "
-                        + "или обратитесь к администратору.");
+        return page(HttpStatus.INTERNAL_SERVER_ERROR, "error.500.title", "error.500.message");
     }
 
     /** Единый шаблон страницы ошибки. */
-    private ModelAndView page(HttpStatus status, String title, String message) {
+    private ModelAndView page(HttpStatus status, String titleKey, String messageKey) {
         ModelAndView mav = new ModelAndView("error/status");
         mav.setStatus(status);
         mav.addObject("code", status.value());
-        mav.addObject("title", title);
-        mav.addObject("message", message);
+        mav.addObject("titleKey", titleKey);
+        mav.addObject("messageKey", messageKey);
         return mav;
     }
 }
