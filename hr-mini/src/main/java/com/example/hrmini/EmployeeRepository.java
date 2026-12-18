@@ -18,6 +18,8 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
      * 职位、部门。参数通过 :q（命名参数）传入，
      * 因此不可能发生 SQL 注入。
      */
+    // LIKE-шаблоны % и _ в :q не экранируются — осознанное упрощение (это не инъекция).
+    // :q 里的 LIKE 通配符 % 和 _ 未转义——有意的简化（不是注入）。
     @Query(value = """
             select e from Employee e left join e.department d
             where lower(e.lastName)  like lower(concat('%', :q, '%'))
@@ -52,5 +54,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
             """)
     List<Object[]> countGroupedByDepartment();
 
+    // Не используется — остаток ранней версии, можно удалить.
+    // 未被使用——早期版本遗留，可以删除。
     long countByDepartmentId(Long departmentId);
 }

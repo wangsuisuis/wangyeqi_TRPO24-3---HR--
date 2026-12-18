@@ -20,6 +20,8 @@ public class RegisterForm {
     private String fullName;
 
     @NotBlank(message = "{user.password.required}")
+    // Минимум 3 символа — из-за демо-учёток (hr/123); для продакшена нужно 8+ и сложность.
+    // 最少 3 位——因为演示账号（hr/123）；正式环境应 8 位以上并加复杂度要求。
     @Size(min = 3, max = 60, message = "{user.password.short}")
     private String password;
 

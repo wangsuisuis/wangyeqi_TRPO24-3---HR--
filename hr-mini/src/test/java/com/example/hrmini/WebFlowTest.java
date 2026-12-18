@@ -35,6 +35,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 })
 @TestPropertySource(properties = "spring.flyway.enabled=true")
 @AutoConfigureMockMvc
+// @Transactional на тесте: откат после каждого теста — данные не накапливаются.
+// 测试上的 @Transactional：每个测试后回滚——数据不累积。
 @Transactional
 class WebFlowTest {
 
@@ -42,6 +44,8 @@ class WebFlowTest {
     private MockMvc mockMvc;
 
     @Test
+    // @WithMockUser подставляет SecurityContext без реальной аутентификации; MockMvc проверяет правила без входа.
+    // @WithMockUser 不经过真实认证直接设置 SecurityContext；MockMvc 无需登录就能测权限规则。
     @WithMockUser(username = "hr", roles = "HR")
     void employeeListIsAvailableForHr() throws Exception {
         mockMvc.perform(get("/employees"))

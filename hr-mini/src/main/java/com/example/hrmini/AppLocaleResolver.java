@@ -13,6 +13,10 @@ import java.util.Locale;
  * 界面语言选择：先看 cookie lang（由 ?lang= 切换器写入），
  * 再看浏览器的 Accept-Language 请求头，否则默认俄语。
  */
+// Свой резолвер (а не CookieLocaleResolver): нужен порядок cookie → Accept-Language → ru;
+// стандартный CookieLocaleResolver с defaultLocale игнорирует заголовок браузера.
+// 自写 resolver（不用 CookieLocaleResolver）：需要 cookie → Accept-Language → ru 的顺序；
+// 标准实现设了 defaultLocale 就不看浏览器请求头。
 public class AppLocaleResolver implements LocaleResolver {
 
     public static final String COOKIE_NAME = "lang";
@@ -51,6 +55,8 @@ public class AppLocaleResolver implements LocaleResolver {
         Cookie cookie = new Cookie(COOKIE_NAME, locale.getLanguage());
         cookie.setPath("/");
         cookie.setMaxAge(60 * 60 * 24 * 365);
+        // HttpOnly есть; Secure/SameSite не ставим: локальная демонстрация идёт по HTTP.
+        // 设置了 HttpOnly；未设 Secure/SameSite：本地演示走 HTTP。
         cookie.setHttpOnly(true);
         response.addCookie(cookie);
     }

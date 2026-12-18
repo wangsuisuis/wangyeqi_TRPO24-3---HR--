@@ -49,6 +49,9 @@ public class LanguageSwitchInterceptor implements HandlerInterceptor {
             }
             target += rest;
         }
+        // 302 обязателен: DispatcherServlet определил локаль до перехватчика — без редиректа
+        // текущая страница осталась бы на старом языке.
+        // 必须 302：DispatcherServlet 在拦截器之前已确定 locale——不重定向的话当前页还是旧语言。
         response.sendRedirect(target);
         return false;
     }

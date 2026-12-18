@@ -19,6 +19,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * 数据访问层的搜索与聚合测试。
  * 使用内嵌 H2 和与运行 profile 相同的 Flyway 迁移。
  */
+// Тесты идут на H2 с теми же миграциями Flyway: быстро и без сервера; прод — PostgreSQL.
+// 测试用 H2 + 同样的 Flyway 迁移：快且免服务器；生产用 PostgreSQL。
 @DataJpaTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:hrmini-repo-test;DB_CLOSE_DELAY=-1",
         "spring.datasource.driver-class-name=org.h2.Driver",

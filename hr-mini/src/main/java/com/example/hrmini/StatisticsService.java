@@ -11,6 +11,8 @@ import java.util.List;
  * 统计页汇总指标的计算。
  */
 @Service
+// Отдельный сервис (а не метод контроллера): расчёт можно тестировать независимо.
+// 单独的 service（不是控制器方法）：计算可以独立测试。
 public class StatisticsService {
 
     /**
@@ -42,6 +44,8 @@ public class StatisticsService {
 
     @Transactional(readOnly = true)
     public Summary collect() {
+        // findAll(): для учебного объёма приемлемо; на больших данных — count/group by.
+        // findAll()：教学规模够用；数据量大时用 count/group by。
         List<Employee> all = employees.findAll();
 
         List<Object[]> grouped = employees.countGroupedByDepartment();

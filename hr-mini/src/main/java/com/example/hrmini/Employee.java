@@ -46,11 +46,17 @@ public class Employee {
     @Column(length = 20)
     private String phone;
 
+    // @PastOrPresent допускает null: правило работает, только если дата заполнена.
+    // @PastOrPresent 允许 null：只有填了日期才校验。
     @PastOrPresent(message = "{employee.hireDate.future}")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     @Column(name = "hire_date")
     private LocalDate hireDate;
 
+    // Почему EAGER: подразделение нужно в таблице и шаблоне; при LAZY на каждую строку
+    // шёл бы отдельный запрос (N+1). Для больших списков лучше LAZY + join fetch.
+    // 为什么用 EAGER：部门和列表一起显示；改 LAZY 会每行多一次查询（N+1）。
+    // 数据量大时应改为 LAZY + join fetch。
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "department_id")
     private Department department;

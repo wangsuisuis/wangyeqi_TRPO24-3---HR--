@@ -69,6 +69,8 @@ public class MainController {
                        @RequestParam(defaultValue = "0") int page,
                        Model model) {
         Sort.Direction direction = "desc".equalsIgnoreCase(dir) ? Sort.Direction.DESC : Sort.Direction.ASC;
+        // Отрицательная страница → 0; страница за пределами → последняя непустая.
+        // 负页码 → 0；越界页码 → 回到最后一个非空页。
         int safePage = Math.max(page, 0);
 
         Page<Employee> result = employeeService.page(q, sort, direction, safePage, PAGE_SIZE);
@@ -144,6 +146,8 @@ public class MainController {
         return columns;
     }
 
+    // Ссылки сортировки и стрелки готовит контроллер, а не шаблон — HTML остаётся простым.
+    // 排序链接与箭头由控制器生成，而非模板——HTML 更简单。
     private Map<String, String> column(String key, String title, String q, String sort,
                                        Sort.Direction direction) {
         boolean active = key.equals(sort);
@@ -152,6 +156,10 @@ public class MainController {
         Map<String, String> column = new LinkedHashMap<>();
         column.put("key", key);
         column.put("title", title);
+        // q подставляется без URL-кодирования: символ & сломает ссылку. Известное ограничение;
+        // решение — UriUtils.encode(q, UTF_8).
+        // q 未做 URL 编码：含 & 会让链接失效。已知局限；
+        // 解决：UriUtils.encode(q, UTF_8)。
         column.put("url", "/employees?q=" + (q == null ? "" : q) + "&sort=" + key + "&dir=" + nextDir);
         column.put("mark", active ? (ascending ? "▲" : "▼") : "↕");
         return column;

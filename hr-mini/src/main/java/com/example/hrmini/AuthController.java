@@ -42,6 +42,10 @@ public class AuthController {
                            BindingResult binding,
                            RedirectAttributes ra) {
 
+        // Проверка кодом + UNIQUE в БД. При гонке регистраций один получит
+        // DataIntegrityViolation → 500; лучше ловить и показывать сообщение (известное ограничение).
+        // 代码检查 + 数据库 UNIQUE。并发注册时一个会抛 DataIntegrityViolation → 500；
+        // 更好是捕获并提示（已知局限）。
         if (form.getUsername() != null
                 && userRepository.existsByUsernameIgnoreCase(form.getUsername().trim())) {
             binding.rejectValue("username", "user.username.exists",

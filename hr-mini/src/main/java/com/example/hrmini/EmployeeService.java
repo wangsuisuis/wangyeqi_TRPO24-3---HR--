@@ -26,6 +26,8 @@ public class EmployeeService {
      * Допустимые поля сортировки: имя параметра -> путь в сущности.
      * 允许排序的字段：参数名 -> 实体属性路径。
      */
+    // В списке есть firstName: сортировать по имени можно через URL, хотя столбца в таблице нет.
+    // 白名单含 firstName：可通过 URL 按名排序，表格里没有该列。
     private static final Map<String, String> SORTABLE = new LinkedHashMap<>();
 
     static {
@@ -44,6 +46,8 @@ public class EmployeeService {
         this.departments = departments;
     }
 
+    // Не используется — остаток ранней версии, можно удалить.
+    // 未被使用——早期版本遗留，可以删除。
     public Map<String, String> sortableFields() {
         return SORTABLE;
     }
@@ -52,6 +56,8 @@ public class EmployeeService {
      * Страница сотрудников с поиском; неверная сортировка откатывается к фамилии.
      * 带搜索的员工分页；非法排序字段回退到按姓排序。
      */
+    // readOnly = true: подсказка JDBC и запрет изменений; транзакция закрывается после чтения.
+    // readOnly = true：给 JDBC 的提示并禁止修改；读完后事务关闭。
     @Transactional(readOnly = true)
     public Page<Employee> page(String query, String sortKey, Sort.Direction direction, int page, int size) {
         String field = SORTABLE.getOrDefault(sortKey, "lastName");
@@ -75,6 +81,8 @@ public class EmployeeService {
     public boolean save(Employee employee, Long departmentId) {
         employee.setDepartment(departmentId == null ? null : departments.findById(departmentId)
                 .orElseThrow(() -> new NoSuchElementException("Подразделение не найдено: " + departmentId)));
+        // id приходит скрытым полем формы: id == null — новая запись, иначе обновление.
+        // id 由表单隐藏字段传来：id == null 为新建，否则是更新。
         boolean created = employee.getId() == null;
         employees.save(employee);
         return created;
