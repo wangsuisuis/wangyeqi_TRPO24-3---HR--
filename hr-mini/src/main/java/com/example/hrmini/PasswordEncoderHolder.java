@@ -10,6 +10,8 @@ import org.springframework.stereotype.Component;
  * PasswordEncoder 实现（BCrypt 在 SecurityConfig 中配置）。
  */
 @Component
+// @Component — простой бин Spring
+// @Component — 普通 Spring bean
 public class PasswordEncoderHolder {
 
     private final PasswordEncoder passwordEncoder;

@@ -18,6 +18,8 @@ import java.util.NoSuchElementException;
  * 而是向用户显示带错误码的友好页面。
  */
 @ControllerAdvice
+// @ControllerAdvice — обработчик исключений для всех контроллеров
+// @ControllerAdvice — 所有控制器共用的异常处理
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
@@ -28,6 +30,8 @@ public class GlobalExceptionHandler {
      */
     @ExceptionHandler({NoSuchElementException.class,
             org.springframework.web.servlet.resource.NoResourceFoundException.class})
+    // @ExceptionHandler — какой метод ловит какое исключение (404 / 403 / 500)
+    // @ExceptionHandler — 指定方法捕获哪种异常
     public ModelAndView notFound(Exception ex, HttpServletRequest request) {
         log.warn("Запрошенный объект не найден: {} ({})", ex.getMessage(), request.getRequestURI());
         return page(HttpStatus.NOT_FOUND, "error.404.title", "error.404.message");

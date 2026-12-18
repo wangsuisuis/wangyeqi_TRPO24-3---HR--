@@ -33,14 +33,24 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.flyway.enabled=true",
         "spring.flyway.locations=classpath:db/migration"
 })
+// @SpringBootTest — поднимает весь контекст приложения
+// @SpringBootTest — 启动完整应用上下文
 @TestPropertySource(properties = "spring.flyway.enabled=true")
+// @TestPropertySource — переопределяет настройки (H2, flyway)
+// @TestPropertySource — 覆盖配置（H2、flyway）
 @AutoConfigureMockMvc
+// @AutoConfigureMockMvc — даёт MockMvc: имитация HTTP без сервера
+// @AutoConfigureMockMvc — 提供 MockMvc：不开服务器模拟 HTTP
 class I18nTest {
 
     @Autowired
+    // @Autowired — попросить Spring передать зависимость
+    // @Autowired — 让 Spring 注入依赖
     private MockMvc mockMvc;
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     void russianIsDefault() throws Exception {
         mockMvc.perform(get("/login"))
                 .andExpect(status().isOk())
@@ -78,6 +88,8 @@ class I18nTest {
 
     @Test
     @WithMockUser(username = "hr", roles = "HR")
+    // @WithMockUser — «вход» без формы: пользователь в SecurityContext
+    // @WithMockUser — 免表单「登录」：设置 SecurityContext
     void employeesPageIsTranslated() throws Exception {
         mockMvc.perform(get("/employees").cookie(new Cookie("lang", "zh")))
                 .andExpect(status().isOk())

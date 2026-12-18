@@ -40,7 +40,11 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
                or lower(e.position)  like lower(concat('%', :q, '%'))
                or lower(coalesce(d.name, '')) like lower(concat('%', :q, '%'))
             """)
+    // @Query — HQL-запрос; Hibernate переведёт его в SQL; :q — именованный параметр
+    // @Query — HQL 查询，Hibernate 翻译成 SQL；:q 是命名参数
     Page<Employee> search(@Param("q") String q, Pageable pageable);
+    // @Param — связывает параметр метода с именем :q в @Query
+    // @Param — 把方法参数绑定到 @Query 里的 :q
 
     /**
      * Количество сотрудников по подразделениям — для страницы статистики.

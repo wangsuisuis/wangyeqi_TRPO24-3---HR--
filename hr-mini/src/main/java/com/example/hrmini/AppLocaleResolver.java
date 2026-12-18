@@ -23,6 +23,8 @@ public class AppLocaleResolver implements LocaleResolver {
     private static final Locale DEFAULT_LOCALE = Locale.forLanguageTag("ru");
 
     @Override
+    // @Override — проверка компилятором: переопределение метода интерфейса/родителя
+    // @Override — 编译器检查：重写父类/接口方法
     public Locale resolveLocale(HttpServletRequest request) {
         Cookie[] cookies = request.getCookies();
         if (cookies != null) {

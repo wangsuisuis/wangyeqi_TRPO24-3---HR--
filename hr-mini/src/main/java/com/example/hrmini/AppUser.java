@@ -10,16 +10,30 @@ import jakarta.validation.constraints.Size;
  * 系统用户账号（保存在数据库，密码为 BCrypt 哈希）。
  */
 @Entity
+// @Entity — класс = таблица базы данных
+// @Entity — 类对应数据库表
 @Table(name = "app_users")
+// @Table — имя таблицы в БД
+// @Table — 数据库表名
 public class AppUser {
 
     @Id
+    // @Id — первичный ключ
+    // @Id — 主键
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    // @GeneratedValue — id генерирует БД (IDENTITY, автоинкремент)
+    // @GeneratedValue — id 由数据库自增生成（IDENTITY）
     private Long id;
 
     @NotBlank(message = "{user.username.required}")
+    // @NotBlank — строка не пустая и не из пробелов
+    // @NotBlank — 字符串不能为空/不能全是空格
     @Size(min = 2, max = 40, message = "{user.username.size}")
+    // @Size — ограничение длины строки
+    // @Size — 字符串长度限制
     @Column(nullable = false, unique = true, length = 40)
+    // @Column — колонка БД: имя, nullable, length
+    // @Column — 数据库列：列名、可空、长度
     private String username;
 
     @Column(nullable = false, length = 100)
@@ -31,7 +45,11 @@ public class AppUser {
     private String fullName;
 
     @NotNull(message = "{user.role.required}")
+    // @NotNull — значение не null
+    // @NotNull — 值不能是 null
     @Enumerated(EnumType.STRING)
+    // @Enumerated — enum хранится в БД строкой (HR / ADMIN)
+    // @Enumerated — 枚举按字符串存库（HR / ADMIN）
     @Column(nullable = false, length = 20)
     private Role role;
 

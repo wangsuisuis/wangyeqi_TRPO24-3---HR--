@@ -12,7 +12,11 @@ import jakarta.validation.constraints.Size;
 public class RegisterForm {
 
     @NotBlank(message = "{user.username.required}")
+    // @NotBlank — строка не пустая и не из пробелов
+    // @NotBlank — 字符串不能为空/不能全是空格
     @Size(min = 3, max = 40, message = "{user.username.size.register}")
+    // @Size — ограничение длины строки
+    // @Size — 字符串长度限制
     private String username;
 
     @NotBlank(message = "{user.fullName.required}")

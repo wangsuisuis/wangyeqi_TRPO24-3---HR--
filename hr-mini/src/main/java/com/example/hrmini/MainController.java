@@ -28,6 +28,8 @@ import java.util.Map;
  * 准备模型和模板链接。
  */
 @Controller
+// @Controller — принимает HTTP-запросы и возвращает имя шаблона
+// @Controller — 控制器：接收 HTTP 请求并返回模板名
 public class MainController {
 
     private static final int PAGE_SIZE = 5;
@@ -44,6 +46,8 @@ public class MainController {
     }
 
     @GetMapping("/")
+    // @GetMapping — обрабатывает GET-запрос (показать страницу)
+    // @GetMapping — GET 请求（显示页面）
     public String root() {
         return "redirect:/employees";
     }
@@ -64,6 +68,8 @@ public class MainController {
      */
     @GetMapping("/employees")
     public String list(@RequestParam(required = false) String q,
+    // @RequestParam — параметр из URL или формы: ?q=…&page=…
+    // @RequestParam — 从 URL 或表单取参数：?q=…&page=…
                        @RequestParam(defaultValue = "lastName") String sort,
                        @RequestParam(defaultValue = "asc") String dir,
                        @RequestParam(defaultValue = "0") int page,
@@ -98,7 +104,13 @@ public class MainController {
     }
 
     @PostMapping("/employees")
+    // @PostMapping — обрабатывает POST-запрос (сохранить, удалить, войти)
+    // @PostMapping — POST 请求（保存、删除、登录）
     public String save(@Valid @ModelAttribute("employee") Employee employee,
+    // @Valid — запускает валидацию (@NotBlank, @Size …), ошибки — в BindingResult
+    // @Valid — 触发校验，错误进 BindingResult
+    // @ModelAttribute — связывает поля формы с объектом и кладёт его в модель
+    // @ModelAttribute — 把表单字段绑定到对象并放进模型
                        BindingResult binding,
                        @RequestParam(required = false) Long departmentId,
                        Model model,
@@ -116,6 +128,8 @@ public class MainController {
 
     @GetMapping("/employees/{id}/edit")
     public String edit(@PathVariable Long id, Model model) {
+    // @PathVariable — значение из пути URL: /employees/{id}/edit → id
+    // @PathVariable — 从 URL 路径取值：/employees/{id}/edit → id
         model.addAttribute("employee", employeeService.get(id));
         model.addAttribute("departments", departmentRepository.findAll());
         return "employee-form";

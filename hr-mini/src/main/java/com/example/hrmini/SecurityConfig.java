@@ -19,10 +19,16 @@ import org.springframework.security.web.SecurityFilterChain;
  * 密码以 BCrypt 哈希保存，按 HR / ADMIN 角色划分权限。
  */
 @Configuration
+// @Configuration — класс объявляет бины (@Bean)
+// @Configuration — 配置类：声明 bean（@Bean）
 @EnableWebSecurity
+// @EnableWebSecurity — включает настройку Spring Security
+// @EnableWebSecurity — 启用 Spring Security 配置
 public class SecurityConfig {
 
     @Bean
+    // @Bean — метод возвращает объект под управлением Spring
+    // @Bean — 方法的返回值交给 Spring 管理
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }

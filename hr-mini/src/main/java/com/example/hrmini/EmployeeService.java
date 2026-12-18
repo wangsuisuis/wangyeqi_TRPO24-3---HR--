@@ -20,6 +20,8 @@ import java.util.NoSuchElementException;
  * 控制器通过服务工作，不含业务规则。
  */
 @Service
+// @Service — бин сервиса: бизнес-логика
+// @Service — 服务 bean：业务逻辑
 public class EmployeeService {
 
     /**
@@ -59,6 +61,8 @@ public class EmployeeService {
     // readOnly = true: подсказка JDBC и запрет изменений; транзакция закрывается после чтения.
     // readOnly = true：给 JDBC 的提示并禁止修改；读完后事务关闭。
     @Transactional(readOnly = true)
+    // @Transactional — открывает транзакцию; readOnly=true — только чтение; в тестах — откат
+    // @Transactional — 开启事务；readOnly=true 只读；测试里回滚
     public Page<Employee> page(String query, String sortKey, Sort.Direction direction, int page, int size) {
         String field = SORTABLE.getOrDefault(sortKey, "lastName");
         Pageable pageable = PageRequest.of(page, size, Sort.by(direction, field));

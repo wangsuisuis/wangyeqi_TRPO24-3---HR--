@@ -11,6 +11,8 @@ import java.util.List;
  * 统计页汇总指标的计算。
  */
 @Service
+// @Service — бин сервиса: бизнес-логика
+// @Service — 服务 bean：业务逻辑
 // Отдельный сервис (а не метод контроллера): расчёт можно тестировать независимо.
 // 单独的 service（不是控制器方法）：计算可以独立测试。
 public class StatisticsService {
@@ -43,6 +45,8 @@ public class StatisticsService {
     }
 
     @Transactional(readOnly = true)
+    // @Transactional — открывает транзакцию; readOnly=true — только чтение; в тестах — откат
+    // @Transactional — 开启事务；readOnly=true 只读；测试里回滚
     public Summary collect() {
         // findAll(): для учебного объёма приемлемо; на больших данных — count/group by.
         // findAll()：教学规模够用；数据量大时用 count/group by。

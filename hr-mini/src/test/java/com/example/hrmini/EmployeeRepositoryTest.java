@@ -30,10 +30,16 @@ import static org.assertj.core.api.Assertions.assertThat;
         "spring.flyway.enabled=true",
         "spring.flyway.locations=classpath:db/migration"
 })
+// @DataJpaTest — поднимает только JPA-слой (быстрее)
+// @DataJpaTest — 只启动 JPA 层（更快）
 @TestPropertySource(properties = "spring.flyway.enabled=true")
+// @TestPropertySource — переопределяет настройки (H2, flyway)
+// @TestPropertySource — 覆盖配置（H2、flyway）
 class EmployeeRepositoryTest {
 
     @Autowired
+    // @Autowired — попросить Spring передать зависимость
+    // @Autowired — 让 Spring 注入依赖
     private EmployeeRepository employeeRepository;
 
     @Autowired
@@ -43,6 +49,8 @@ class EmployeeRepositoryTest {
     private TestEntityManager entityManager;
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     void searchFindsEmployeeByLastNamePart() {
         Page<Employee> found = employeeRepository.search("иванов",
                 PageRequest.of(0, 10, Sort.by("lastName")));

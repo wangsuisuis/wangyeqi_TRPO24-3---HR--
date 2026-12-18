@@ -25,6 +25,8 @@ public class LanguageSwitchInterceptor implements HandlerInterceptor {
     }
 
     @Override
+    // @Override — проверка компилятором: переопределение метода интерфейса/родителя
+    // @Override — 编译器检查：重写父类/接口方法
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws Exception {
         String lang = request.getParameter("lang");

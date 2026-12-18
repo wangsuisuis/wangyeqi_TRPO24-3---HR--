@@ -15,14 +15,20 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  * 默认俄语。
  */
 @Configuration
+// @Configuration — класс объявляет бины (@Bean)
+// @Configuration — 配置类：声明 bean（@Bean）
 public class WebConfig implements WebMvcConfigurer {
 
     @Bean
+    // @Bean — метод возвращает объект под управлением Spring
+    // @Bean — 方法的返回值交给 Spring 管理
     public LocaleResolver localeResolver() {
         return new AppLocaleResolver();
     }
 
     @Override
+    // @Override — проверка компилятором: переопределение метода интерфейса/родителя
+    // @Override — 编译器检查：重写父类/接口方法
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new LanguageSwitchInterceptor(localeResolver()));
     }

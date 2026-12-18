@@ -33,20 +33,34 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
         "spring.flyway.enabled=true",
         "spring.flyway.locations=classpath:db/migration"
 })
+// @SpringBootTest — поднимает весь контекст приложения
+// @SpringBootTest — 启动完整应用上下文
 @TestPropertySource(properties = "spring.flyway.enabled=true")
+// @TestPropertySource — переопределяет настройки (H2, flyway)
+// @TestPropertySource — 覆盖配置（H2、flyway）
 @AutoConfigureMockMvc
+// @AutoConfigureMockMvc — даёт MockMvc: имитация HTTP без сервера
+// @AutoConfigureMockMvc — 提供 MockMvc：不开服务器模拟 HTTP
 // @Transactional на тесте: откат после каждого теста — данные не накапливаются.
 // 测试上的 @Transactional：每个测试后回滚——数据不累积。
 @Transactional
+// @Transactional — открывает транзакцию; readOnly=true — только чтение; в тестах — откат
+// @Transactional — 开启事务；readOnly=true 只读；测试里回滚
 class WebFlowTest {
 
     @Autowired
+    // @Autowired — попросить Spring передать зависимость
+    // @Autowired — 让 Spring 注入依赖
     private MockMvc mockMvc;
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     // @WithMockUser подставляет SecurityContext без реальной аутентификации; MockMvc проверяет правила без входа.
     // @WithMockUser 不经过真实认证直接设置 SecurityContext；MockMvc 无需登录就能测权限规则。
     @WithMockUser(username = "hr", roles = "HR")
+    // @WithMockUser — «вход» без формы: пользователь в SecurityContext
+    // @WithMockUser — 免表单「登录」：设置 SecurityContext
     void employeeListIsAvailableForHr() throws Exception {
         mockMvc.perform(get("/employees"))
                 .andExpect(status().isOk())

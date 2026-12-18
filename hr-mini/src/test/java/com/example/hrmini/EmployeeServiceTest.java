@@ -28,17 +28,27 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
         "spring.flyway.enabled=true",
         "spring.flyway.locations=classpath:db/migration"
 })
+// @SpringBootTest — поднимает весь контекст приложения
+// @SpringBootTest — 启动完整应用上下文
 @TestPropertySource(properties = "spring.flyway.enabled=true")
+// @TestPropertySource — переопределяет настройки (H2, flyway)
+// @TestPropertySource — 覆盖配置（H2、flyway）
 @Transactional
+// @Transactional — открывает транзакцию; readOnly=true — только чтение; в тестах — откат
+// @Transactional — 开启事务；readOnly=true 只读；测试里回滚
 class EmployeeServiceTest {
 
     @Autowired
+    // @Autowired — попросить Spring передать зависимость
+    // @Autowired — 让 Spring 注入依赖
     private EmployeeService employeeService;
 
     @Autowired
     private DepartmentRepository departmentRepository;
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     void pageReturnsFiveRecordsSortedByLastName() {
         Page<Employee> page = employeeService.page(null, "lastName", Sort.Direction.ASC, 0, 5);
 

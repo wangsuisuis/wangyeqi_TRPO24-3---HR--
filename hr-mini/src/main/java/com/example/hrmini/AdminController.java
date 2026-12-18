@@ -18,7 +18,11 @@ import java.util.List;
  * 仅 ADMIN 角色可用（见 SecurityConfig）。
  */
 @Controller
+// @Controller — принимает HTTP-запросы и возвращает имя шаблона
+// @Controller — 控制器：接收 HTTP 请求并返回模板名
 @RequestMapping("/admin")
+// @RequestMapping — общий префикс URL для всех методов класса
+// @RequestMapping — 整个类的 URL 公共前缀
 public class AdminController {
 
     private final AppUserRepository userRepository;
@@ -41,6 +45,8 @@ public class AdminController {
     }
 
     @GetMapping("/users")
+    // @GetMapping — обрабатывает GET-запрос (показать страницу)
+    // @GetMapping — GET 请求（显示页面）
     public String users(Model model) {
         List<AppUser> users = userRepository.findAll();
         users.sort(Comparator.comparing(AppUser::getRole).thenComparing(AppUser::getUsername));
@@ -54,8 +60,14 @@ public class AdminController {
      * 修改用户角色——仅管理员可用的功能。
      */
     @PostMapping("/users/{id}/role")
+    // @PostMapping — обрабатывает POST-запрос (сохранить, удалить, войти)
+    // @PostMapping — POST 请求（保存、删除、登录）
     public String changeRole(@PathVariable Long id,
+    // @PathVariable — значение из пути URL: /employees/{id}/edit → id
+    // @PathVariable — 从 URL 路径取值：/employees/{id}/edit → id
                              @RequestParam Role role,
+                             // @RequestParam — параметр из URL или формы: ?q=…&page=…
+                             // @RequestParam — 从 URL 或表单取参数：?q=…&page=…
                              Authentication authentication,
                              RedirectAttributes ra) {
 

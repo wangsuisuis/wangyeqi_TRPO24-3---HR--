@@ -18,6 +18,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
  * 提升为 ADMIN 由管理员执行。
  */
 @Controller
+// @Controller — принимает HTTP-запросы и возвращает имя шаблона
+// @Controller — 控制器：接收 HTTP 请求并返回模板名
 public class AuthController {
 
     private final AppUserRepository userRepository;
@@ -32,13 +34,21 @@ public class AuthController {
     }
 
     @GetMapping("/register")
+    // @GetMapping — обрабатывает GET-запрос (показать страницу)
+    // @GetMapping — GET 请求（显示页面）
     public String registerForm(Model model) {
         model.addAttribute("form", new RegisterForm());
         return "register";
     }
 
     @PostMapping("/register")
+    // @PostMapping — обрабатывает POST-запрос (сохранить, удалить, войти)
+    // @PostMapping — POST 请求（保存、删除、登录）
     public String register(@Valid @ModelAttribute("form") RegisterForm form,
+    // @Valid — запускает валидацию (@NotBlank, @Size …), ошибки — в BindingResult
+    // @Valid — 触发校验，错误进 BindingResult
+    // @ModelAttribute — связывает поля формы с объектом и кладёт его в модель
+    // @ModelAttribute — 把表单字段绑定到对象并放进模型
                            BindingResult binding,
                            RedirectAttributes ra) {
 
