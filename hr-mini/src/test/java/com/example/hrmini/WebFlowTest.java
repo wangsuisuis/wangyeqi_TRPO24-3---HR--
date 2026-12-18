@@ -21,6 +21,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * Сквозные проверки веб-слоя: доступ по ролям, поиск, сортировка, пагинация,
  * обработка ошибок и защита форм.
+ * Web 层端到端测试：按角色访问、搜索、排序、分页、
+ * 错误处理和表单保护。
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:hrmini-web-test;DB_CLOSE_DELAY=-1",

@@ -16,6 +16,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 /**
  * Проверка поиска и агрегации на уровне доступа к данным.
  * Используется встроенная H2 и те же миграции Flyway, что и в рабочем профиле.
+ * 数据访问层的搜索与聚合测试。
+ * 使用内嵌 H2 和与运行 profile 相同的 Flyway 迁移。
  */
 @DataJpaTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:hrmini-repo-test;DB_CLOSE_DELAY=-1",
@@ -48,6 +50,7 @@ class EmployeeRepositoryTest {
                 .anyMatch(e -> e.getLastName().equalsIgnoreCase("Иванов"));
 
         // поиск по ФИО целиком тоже должен срабатывать
+        // 按完整姓名搜索也应生效
         Page<Employee> byFullName = employeeRepository.search("Григорьева Светлана Петровна",
                 PageRequest.of(0, 10));
         assertThat(byFullName.getTotalElements()).isGreaterThanOrEqualTo(1);

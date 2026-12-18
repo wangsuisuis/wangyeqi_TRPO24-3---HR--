@@ -10,6 +10,8 @@ import java.util.Locale;
 /**
  * Выбор языка интерфейса: сначала cookie lang (её ставит переключатель ?lang=),
  * затем заголовок Accept-Language браузера, иначе русский по умолчанию.
+ * 界面语言选择：先看 cookie lang（由 ?lang= 切换器写入），
+ * 再看浏览器的 Accept-Language 请求头，否则默认俄语。
  */
 public class AppLocaleResolver implements LocaleResolver {
 

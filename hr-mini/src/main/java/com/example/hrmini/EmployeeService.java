@@ -15,11 +15,17 @@ import java.util.NoSuchElementException;
  * Бизнес-логика справочника сотрудников: постраничная выдача, поиск,
  * сохранение карточки вместе с подразделением и удаление записей.
  * Контроллеры работают через сервис и не содержат правил.
+ * 员工名录的业务逻辑：分页、搜索、
+ * 带部门保存卡片、删除记录。
+ * 控制器通过服务工作，不含业务规则。
  */
 @Service
 public class EmployeeService {
 
-    /** Допустимые поля сортировки: имя параметра -> путь в сущности. */
+    /**
+     * Допустимые поля сортировки: имя параметра -> путь в сущности.
+     * 允许排序的字段：参数名 -> 实体属性路径。
+     */
     private static final Map<String, String> SORTABLE = new LinkedHashMap<>();
 
     static {
@@ -42,7 +48,10 @@ public class EmployeeService {
         return SORTABLE;
     }
 
-    /** Страница сотрудников с поиском; неверная сортировка откатывается к фамилии. */
+    /**
+     * Страница сотрудников с поиском; неверная сортировка откатывается к фамилии.
+     * 带搜索的员工分页；非法排序字段回退到按姓排序。
+     */
     @Transactional(readOnly = true)
     public Page<Employee> page(String query, String sortKey, Sort.Direction direction, int page, int size) {
         String field = SORTABLE.getOrDefault(sortKey, "lastName");
@@ -58,7 +67,10 @@ public class EmployeeService {
                 .orElseThrow(() -> new NoSuchElementException("Сотрудник не найден: " + id));
     }
 
-    /** Сохраняет карточку: подразделение подставляется по идентификатору, пустой выбор даёт null. */
+    /**
+     * Сохраняет карточку: подразделение подставляется по идентификатору, пустой выбор даёт null.
+     * 保存卡片：按 id 解析部门，未选择则为 null。
+     */
     @Transactional
     public boolean save(Employee employee, Long departmentId) {
         employee.setDepartment(departmentId == null ? null : departments.findById(departmentId)

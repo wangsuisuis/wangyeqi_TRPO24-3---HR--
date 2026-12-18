@@ -14,6 +14,9 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
      * Поиск по отображаемым атрибутам сотрудника: ФИО (в том числе целиком),
      * должность, подразделение. Параметры передаются через :q (именованные),
      * поэтому SQL-инъекция невозможна.
+     * 按员工显示属性搜索：姓名（含完整全名）、
+     * 职位、部门。参数通过 :q（命名参数）传入，
+     * 因此不可能发生 SQL 注入。
      */
     @Query(value = """
             select e from Employee e left join e.department d
@@ -37,7 +40,10 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
             """)
     Page<Employee> search(@Param("q") String q, Pageable pageable);
 
-    /** Количество сотрудников по подразделениям — для страницы статистики. */
+    /**
+     * Количество сотрудников по подразделениям — для страницы статистики.
+     * 按部门统计员工数量——用于统计页。
+     */
     @Query("""
             select d.name, count(e)
             from Department d left join Employee e on e.department = d

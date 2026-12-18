@@ -21,6 +21,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /**
  * Проверки двуязычного интерфейса: русский по умолчанию, китайский по ?lang=zh
  * или по заголовку Accept-Language; выбор запоминается в cookie lang.
+ * 双语界面测试：默认俄语，?lang=zh 或
+ * Accept-Language 切换为中文；选择记入 cookie lang。
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:hrmini-i18n-test;DB_CLOSE_DELAY=-1",

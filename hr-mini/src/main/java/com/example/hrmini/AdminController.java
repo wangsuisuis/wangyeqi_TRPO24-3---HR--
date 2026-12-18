@@ -14,6 +14,8 @@ import java.util.List;
 /**
  * Панель администратора: управление учётными записями и ролями.
  * Доступна только пользователям с ролью ADMIN (см. SecurityConfig).
+ * 管理员面板：管理用户账号与角色。
+ * 仅 ADMIN 角色可用（见 SecurityConfig）。
  */
 @Controller
 @RequestMapping("/admin")
@@ -30,7 +32,10 @@ public class AdminController {
         this.messages = messages;
     }
 
-    /** Текст сообщения на языке текущего пользователя. */
+    /**
+     * Текст сообщения на языке текущего пользователя.
+     * 按当前用户的语言返回消息文本。
+     */
     private String message(String code, Object... args) {
         return messages.getMessage(code, args, LocaleContextHolder.getLocale());
     }
@@ -44,7 +49,10 @@ public class AdminController {
         return "admin-users";
     }
 
-    /** Изменение роли пользователя — функция, доступная исключительно администратору. */
+    /**
+     * Изменение роли пользователя — функция, доступная исключительно администратору.
+     * 修改用户角色——仅管理员可用的功能。
+     */
     @PostMapping("/users/{id}/role")
     public String changeRole(@PathVariable Long id,
                              @RequestParam Role role,
@@ -107,7 +115,10 @@ public class AdminController {
         return "redirect:/admin/users";
     }
 
-    /** Удаление сотрудника — тоже прерогатива администратора. */
+    /**
+     * Удаление сотрудника — тоже прерогатива администратора.
+     * 删除员工同样是管理员的权限。
+     */
     @PostMapping("/employees/{id}/delete")
     public String deleteEmployee(@PathVariable Long id, RedirectAttributes ra) {
         if (!employeeRepository.existsById(id)) {

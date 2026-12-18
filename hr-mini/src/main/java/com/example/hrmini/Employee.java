@@ -8,6 +8,7 @@ import java.time.LocalDate;
 
 /**
  * Сотрудник предприятия — основная сущность предметной области.
+ * 企业员工——业务领域的主要实体。
  */
 @Entity
 @Table(name = "employees")
@@ -57,7 +58,10 @@ public class Employee {
     public Employee() {
     }
 
-    /** ФИО одной строкой — используется в таблице и при поиске. */
+    /**
+     * ФИО одной строкой — используется в таблице и при поиске.
+     * 一行显示的全名——用于表格和搜索。
+     */
     @Transient
     public String getFullName() {
         StringBuilder sb = new StringBuilder(lastName == null ? "" : lastName);
@@ -70,7 +74,10 @@ public class Employee {
         return sb.toString().trim();
     }
 
-    /** Стаж в годах на текущую дату (для статистики). */
+    /**
+     * Стаж в годах на текущую дату (для статистики).
+     * 截至当天的工龄（年），用于统计。
+     */
     @Transient
     public Integer getYearsOfService() {
         if (hireDate == null) {

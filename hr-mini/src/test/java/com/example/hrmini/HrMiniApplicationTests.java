@@ -16,6 +16,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * Дымовые тесты приложения: контекст поднимается, страница входа отдаётся,
  * закрытые разделы перенаправляют неавторизованного пользователя на вход.
  * Запускаются на встроенной H2 с теми же миграциями Flyway.
+ * 应用冒烟测试：上下文启动、登录页可访问、
+ * 未登录用户访问受保护区被重定向到登录页。
+ * 在内嵌 H2 上用同样的 Flyway 迁移运行。
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:hrmini-test;DB_CLOSE_DELAY=-1",
@@ -36,6 +39,7 @@ class HrMiniApplicationTests {
     @Test
     void contextLoads() {
         // контекст поднимается, миграции применяются
+        // 上下文启动，迁移已应用
     }
 
     @Test

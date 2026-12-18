@@ -8,15 +8,22 @@ import java.util.List;
 
 /**
  * Расчёт сводных показателей для страницы статистики.
+ * 统计页汇总指标的计算。
  */
 @Service
 public class StatisticsService {
 
-    /** Строка отчёта «подразделение — численность — доля от максимума». */
+    /**
+     * Строка отчёта «подразделение — численность — доля от максимума».
+     * 报表行「部门 — 人数 — 相对最大值的比例」。
+     */
     public record DepartmentStat(String name, long count, int percent) {
     }
 
-    /** Готовый набор показателей страницы. */
+    /**
+     * Готовый набор показателей страницы.
+     * 页面指标的汇总结果。
+     */
     public record Summary(long totalEmployees, long totalDepartments, long totalUsers,
                           double averageYears, long withoutDepartment, long withoutEmail,
                           List<DepartmentStat> byDepartment) {

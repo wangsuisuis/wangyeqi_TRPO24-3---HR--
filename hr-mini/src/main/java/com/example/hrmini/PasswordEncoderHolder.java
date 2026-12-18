@@ -6,6 +6,8 @@ import org.springframework.stereotype.Component;
 /**
  * Небольшая обёртка, чтобы контроллеры не зависели напрямую от конкретной
  * реализации PasswordEncoder (BCrypt задаётся в SecurityConfig).
+ * 小封装：让控制器不直接依赖具体的
+ * PasswordEncoder 实现（BCrypt 在 SecurityConfig 中配置）。
  */
 @Component
 public class PasswordEncoderHolder {

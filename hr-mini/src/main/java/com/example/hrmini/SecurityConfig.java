@@ -15,6 +15,8 @@ import org.springframework.security.web.SecurityFilterChain;
 /**
  * Конфигурация безопасности: аутентификация по учётным записям из БД,
  * пароли хранятся в виде BCrypt-хешей, разграничение прав по ролям HR / ADMIN.
+ * 安全配置：按数据库中的账号认证，
+ * 密码以 BCrypt 哈希保存，按 HR / ADMIN 角色划分权限。
  */
 @Configuration
 @EnableWebSecurity
@@ -41,13 +43,17 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         // Открытые страницы: вход, регистрация, статика, страницы ошибок
+                        // 开放页面：登录、注册、静态资源、错误页
                         .requestMatchers("/login", "/register", "/css/**", "/js/**", "/error").permitAll()
                         // Консоль H2 доступна только в профиле h2 и только администратору
+                        // H2 控制台仅在 h2 profile 下可用，且仅管理员
                         .requestMatchers("/h2-console/**").hasRole("ADMIN")
                         // Управление пользователями и удаление сотрудников — только ADMIN
+                        // 用户管理与删除员工——仅 ADMIN
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/employees/*/delete").hasRole("ADMIN")
                         // Всё остальное — только после аутентификации
+                        // 其余全部——登录后才能访问
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/login")

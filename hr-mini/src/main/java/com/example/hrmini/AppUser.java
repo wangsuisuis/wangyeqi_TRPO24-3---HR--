@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * Учётная запись пользователя системы (хранится в БД, пароль — BCrypt-хеш).
+ * 系统用户账号（保存在数据库，密码为 BCrypt 哈希）。
  */
 @Entity
 @Table(name = "app_users")

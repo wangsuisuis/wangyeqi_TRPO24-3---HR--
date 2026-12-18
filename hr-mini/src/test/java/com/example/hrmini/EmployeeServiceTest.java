@@ -16,6 +16,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 /**
  * Проверки бизнес-логики справочника: выдача страниц, поиск, сохранение
  * карточки с подразделением и удаление.
+ * 名录业务逻辑测试：分页、搜索、带部门保存
+ * 卡片以及删除。
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:hrmini-service-test;DB_CLOSE_DELAY=-1",

@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Size;
 
 /**
  * Подразделение (справочник отделов предприятия).
+ * 部门（企业部门目录）。
  */
 @Entity
 @Table(name = "departments")

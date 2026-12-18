@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 /**
  * Страница статистики: показатели считает {@link StatisticsService},
  * контроллер только передаёт их шаблону.
+ * 统计页：指标由 {@link StatisticsService} 计算，
+ * 控制器只把它们交给模板。
  */
 @Controller
 public class StatisticsController {

@@ -12,6 +12,9 @@ import java.util.Locale;
  * Переключатель языка: ссылки ?lang=ru и ?lang=zh (в меню и на странице входа).
  * Язык сохраняется в cookie lang, после чего GET-запрос перенаправляется на тот же
  * адрес без параметра, чтобы страница сразу отрисовалась на выбранном языке.
+ * 语言切换器：链接 ?lang=ru 和 ?lang=zh（菜单和登录页）。
+ * 语言存入 cookie lang，然后 GET 请求重定向到同一
+ * 地址（去掉参数），使页面立即按所选语言渲染。
  */
 public class LanguageSwitchInterceptor implements HandlerInterceptor {
 

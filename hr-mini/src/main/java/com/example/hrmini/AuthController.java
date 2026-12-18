@@ -14,6 +14,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 /**
  * Регистрация новых пользователей. Самостоятельно зарегистрироваться можно
  * только с ролью HR; повышение до ADMIN выполняет администратор.
+ * 新用户注册。自助注册只能得到 HR 角色；
+ * 提升为 ADMIN 由管理员执行。
  */
 @Controller
 public class AuthController {

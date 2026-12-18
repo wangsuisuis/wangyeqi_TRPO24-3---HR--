@@ -23,6 +23,9 @@ import java.util.Map;
  * Справочник сотрудников: список, поиск, сортировка, постраничный вывод и
  * изменение карточек. Правила вынесены в {@link EmployeeService}; контроллер
  * готовит модель и ссылки для шаблонов.
+ * 员工名录：列表、搜索、排序、分页和
+ * 卡片修改。规则移到 {@link EmployeeService}；控制器
+ * 准备模型和模板链接。
  */
 @Controller
 public class MainController {
@@ -55,7 +58,10 @@ public class MainController {
         return "about";
     }
 
-    /** Список сотрудников; некорректные параметры приводятся к допустимым. */
+    /**
+     * Список сотрудников; некорректные параметры приводятся к допустимым.
+     * 员工列表；非法参数规范化到允许值。
+     */
     @GetMapping("/employees")
     public String list(@RequestParam(required = false) String q,
                        @RequestParam(defaultValue = "lastName") String sort,
@@ -125,7 +131,10 @@ public class MainController {
         return "departments";
     }
 
-    /** Колонки таблицы: подпись, ключ сортировки, ссылка и текущее направление. */
+    /**
+     * Колонки таблицы: подпись, ключ сортировки, ссылка и текущее направление.
+     * 表格列：标题、排序键、链接和当前方向。
+     */
     private List<Map<String, String>> columns(String q, String sort, Sort.Direction direction) {
         List<Map<String, String>> columns = new java.util.ArrayList<>();
         columns.add(column("lastName", "col.fullname", q, sort, direction));
