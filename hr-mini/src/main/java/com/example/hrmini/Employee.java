@@ -38,30 +38,52 @@ public class Employee {
     private String lastName;
 
     @NotBlank(message = "{employee.firstName.required}")
+    // @NotBlank — строка не пустая и не из пробелов
+    // @NotBlank — 字符串不能为空/不能全是空格
     @Size(max = 50, message = "{employee.firstName.size}")
+    // @Size — ограничение длины строки
+    // @Size — 字符串长度限制
     @Column(name = "first_name", nullable = false, length = 50)
+    // @Column — колонка БД: имя, nullable, length
+    // @Column — 数据库列：列名、可空、长度
     private String firstName;
 
     @Size(max = 50, message = "{employee.middleName.size}")
+    // @Size — ограничение длины строки
+    // @Size — 字符串长度限制
     @Column(name = "middle_name", length = 50)
+    // @Column — колонка БД: имя, nullable, length
+    // @Column — 数据库列：列名、可空、长度
     private String middleName;
 
     @NotBlank(message = "{employee.position.required}")
+    // @NotBlank — строка не пустая и не из пробелов
+    // @NotBlank — 字符串不能为空/不能全是空格
     @Size(max = 100, message = "{employee.position.size}")
+    // @Size — ограничение длины строки
+    // @Size — 字符串长度限制
     @Column(nullable = false, length = 100)
+    // @Column — колонка БД: имя, nullable, length
+    // @Column — 数据库列：列名、可空、长度
     private String position;
 
     @Email(message = "{employee.email.invalid}")
     // @Email — проверка формата e-mail
     // @Email — 邮箱格式校验
     @Size(max = 100, message = "{employee.email.size}")
+    // @Size — ограничение длины строки
+    // @Size — 字符串长度限制
     @Column(length = 100)
+    // @Column — колонка БД: имя, nullable, length
+    // @Column — 数据库列：列名、可空、长度
     private String email;
 
     @Pattern(regexp = "^$|^\\+?[0-9\\-() ]{6,20}$", message = "{employee.phone.invalid}")
     // @Pattern — телефон: пусто или 6–20 символов (regexp)
     // @Pattern — 电话格式：空或 6–20 位（正则）
     @Column(length = 20)
+    // @Column — колонка БД: имя, nullable, length
+    // @Column — 数据库列：列名、可空、长度
     private String phone;
 
     // @PastOrPresent допускает null: правило работает, только если дата заполнена.
@@ -73,6 +95,8 @@ public class Employee {
     // @DateTimeFormat — как разобрать дату из формы (ISO: 2024-09-01)
     // @DateTimeFormat — 表单日期解析格式（ISO：2024-09-01）
     @Column(name = "hire_date")
+    // @Column — колонка БД: имя, nullable, length
+    // @Column — 数据库列：列名、可空、长度
     private LocalDate hireDate;
 
     // Почему EAGER: подразделение нужно в таблице и шаблоне; при LAZY на каждую строку
@@ -113,6 +137,8 @@ public class Employee {
      * 截至当天的工龄（年），用于统计。
      */
     @Transient
+    // @Transient — не колонка БД — вычисляется в Java
+    // @Transient — 不是数据库列，Java 里计算
     public Integer getYearsOfService() {
         if (hireDate == null) {
             return null;

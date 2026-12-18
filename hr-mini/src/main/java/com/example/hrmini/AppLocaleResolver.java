@@ -50,6 +50,8 @@ public class AppLocaleResolver implements LocaleResolver {
     }
 
     @Override
+    // @Override — проверка компилятором: переопределение метода интерфейса/родителя
+    // @Override — 编译器检查：重写父类/接口方法
     public void setLocale(HttpServletRequest request, HttpServletResponse response, Locale locale) {
         if (locale == null || !supported(locale.getLanguage())) {
             return;

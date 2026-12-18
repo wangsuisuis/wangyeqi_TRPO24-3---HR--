@@ -56,6 +56,8 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
             group by d.name
             order by count(e) desc, d.name asc
             """)
+    // @Query — HQL-запрос; Hibernate переведёт его в SQL; :q — именованный параметр
+    // @Query — HQL 查询，Hibernate 翻译成 SQL；:q 是命名参数
     List<Object[]> countGroupedByDepartment();
 
     // Не используется — остаток ранней версии, можно удалить.

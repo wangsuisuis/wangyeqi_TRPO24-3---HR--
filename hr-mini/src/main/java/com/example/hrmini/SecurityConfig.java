@@ -34,6 +34,8 @@ public class SecurityConfig {
     }
 
     @Bean
+    // @Bean — метод возвращает объект под управлением Spring
+    // @Bean — 方法的返回值交给 Spring 管理
     public UserDetailsService userDetailsService(AppUserRepository userRepository) {
         return username -> userRepository.findByUsernameIgnoreCase(username)
                 .map(user -> User.withUsername(user.getUsername())
@@ -47,6 +49,8 @@ public class SecurityConfig {
     }
 
     @Bean
+    // @Bean — метод возвращает объект под управлением Spring
+    // @Bean — 方法的返回值交给 Spring 管理
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(auth -> auth

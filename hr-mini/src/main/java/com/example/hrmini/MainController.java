@@ -53,11 +53,15 @@ public class MainController {
     }
 
     @GetMapping("/login")
+    // @GetMapping — обрабатывает GET-запрос (показать страницу)
+    // @GetMapping — GET 请求（显示页面）
     public String login() {
         return "login";
     }
 
     @GetMapping("/about")
+    // @GetMapping — обрабатывает GET-запрос (показать страницу)
+    // @GetMapping — GET 请求（显示页面）
     public String about() {
         return "about";
     }
@@ -67,12 +71,20 @@ public class MainController {
      * 员工列表；非法参数规范化到允许值。
      */
     @GetMapping("/employees")
+    // @GetMapping — обрабатывает GET-запрос (показать страницу)
+    // @GetMapping — GET 请求（显示页面）
     public String list(@RequestParam(required = false) String q,
     // @RequestParam — параметр из URL или формы: ?q=…&page=…
     // @RequestParam — 从 URL 或表单取参数：?q=…&page=…
                        @RequestParam(defaultValue = "lastName") String sort,
+                       // @RequestParam — параметр из URL или формы: ?q=…&page=…
+                       // @RequestParam — 从 URL 或表单取参数：?q=…&page=…
                        @RequestParam(defaultValue = "asc") String dir,
+                       // @RequestParam — параметр из URL или формы: ?q=…&page=…
+                       // @RequestParam — 从 URL 或表单取参数：?q=…&page=…
                        @RequestParam(defaultValue = "0") int page,
+                       // @RequestParam — параметр из URL или формы: ?q=…&page=…
+                       // @RequestParam — 从 URL 或表单取参数：?q=…&page=…
                        Model model) {
         Sort.Direction direction = "desc".equalsIgnoreCase(dir) ? Sort.Direction.DESC : Sort.Direction.ASC;
         // Отрицательная страница → 0; страница за пределами → последняя непустая.
@@ -97,6 +109,8 @@ public class MainController {
     }
 
     @GetMapping("/employees/new")
+    // @GetMapping — обрабатывает GET-запрос (показать страницу)
+    // @GetMapping — GET 请求（显示页面）
     public String createForm(Model model) {
         model.addAttribute("employee", new Employee());
         model.addAttribute("departments", departmentRepository.findAll());
@@ -113,6 +127,8 @@ public class MainController {
     // @ModelAttribute — 把表单字段绑定到对象并放进模型
                        BindingResult binding,
                        @RequestParam(required = false) Long departmentId,
+                       // @RequestParam — параметр из URL или формы: ?q=…&page=…
+                       // @RequestParam — 从 URL 或表单取参数：?q=…&page=…
                        Model model,
                        RedirectAttributes ra) {
         if (binding.hasErrors()) {
@@ -127,6 +143,8 @@ public class MainController {
     }
 
     @GetMapping("/employees/{id}/edit")
+    // @GetMapping — обрабатывает GET-запрос (показать страницу)
+    // @GetMapping — GET 请求（显示页面）
     public String edit(@PathVariable Long id, Model model) {
     // @PathVariable — значение из пути URL: /employees/{id}/edit → id
     // @PathVariable — 从 URL 路径取值：/employees/{id}/edit → id
@@ -136,12 +154,18 @@ public class MainController {
     }
 
     @PostMapping("/employees/{id}/delete")
+    // @PostMapping — обрабатывает POST-запрос (сохранить, удалить, войти)
+    // @PostMapping — POST 请求（保存、删除、登录）
     public String delete(@PathVariable Long id) {
+    // @PathVariable — значение из пути URL: /employees/{id}/edit → id
+    // @PathVariable — 从 URL 路径取值：/employees/{id}/edit → id
         employeeService.delete(id);
         return "redirect:/employees";
     }
 
     @GetMapping("/departments")
+    // @GetMapping — обрабатывает GET-запрос (показать страницу)
+    // @GetMapping — GET 请求（显示页面）
     public String departments(Model model) {
         model.addAttribute("departments", departmentRepository.findAll());
         return "departments";

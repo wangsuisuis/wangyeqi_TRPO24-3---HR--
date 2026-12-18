@@ -58,6 +58,8 @@ class I18nTest {
     }
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     void chineseByLangParameterSetsCookieAndRedirects() throws Exception {
         mockMvc.perform(get("/login").param("lang", "zh"))
                 .andExpect(status().is3xxRedirection())
@@ -66,6 +68,8 @@ class I18nTest {
     }
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     void cookieKeepsChosenLanguage() throws Exception {
         mockMvc.perform(get("/login").cookie(new Cookie("lang", "zh")))
                 .andExpect(status().isOk())
@@ -73,6 +77,8 @@ class I18nTest {
     }
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     void acceptLanguageIsRespectedWithoutCookie() throws Exception {
         mockMvc.perform(get("/login").header("Accept-Language", "zh-CN,zh;q=0.9"))
                 .andExpect(status().isOk())
@@ -80,6 +86,8 @@ class I18nTest {
     }
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     void switchBackToRussian() throws Exception {
         mockMvc.perform(get("/login").cookie(new Cookie("lang", "zh")).param("lang", "ru"))
                 .andExpect(status().is3xxRedirection())
@@ -87,6 +95,8 @@ class I18nTest {
     }
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     @WithMockUser(username = "hr", roles = "HR")
     // @WithMockUser — «вход» без формы: пользователь в SecurityContext
     // @WithMockUser — 免表单「登录」：设置 SecurityContext
@@ -98,7 +108,11 @@ class I18nTest {
     }
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     @WithMockUser(username = "hr", roles = "HR")
+    // @WithMockUser — «вход» без формы: пользователь в SecurityContext
+    // @WithMockUser — 免表单「登录」：设置 SecurityContext
     void validationMessagesAreTranslated() throws Exception {
         mockMvc.perform(post("/employees").with(csrf()).cookie(new Cookie("lang", "zh"))
                         .param("lastName", "").param("firstName", "").param("position", ""))
@@ -107,7 +121,11 @@ class I18nTest {
     }
 
     @Test
+    // @Test — один тестовый метод JUnit
+    // @Test — 一个 JUnit 测试方法
     @WithMockUser(username = "hr", roles = "HR")
+    // @WithMockUser — «вход» без формы: пользователь в SecurityContext
+    // @WithMockUser — 免表单「登录」：设置 SecurityContext
     void validationMessagesStayRussianByDefault() throws Exception {
         mockMvc.perform(post("/employees").with(csrf())
                         .param("lastName", "").param("firstName", "").param("position", ""))

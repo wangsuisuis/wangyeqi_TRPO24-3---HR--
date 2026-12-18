@@ -72,6 +72,8 @@ public class EmployeeService {
     }
 
     @Transactional(readOnly = true)
+    // @Transactional — открывает транзакцию; readOnly=true — только чтение; в тестах — откат
+    // @Transactional — 开启事务；readOnly=true 只读；测试里回滚
     public Employee get(Long id) {
         return employees.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Сотрудник не найден: " + id));
@@ -82,6 +84,8 @@ public class EmployeeService {
      * 保存卡片：按 id 解析部门，未选择则为 null。
      */
     @Transactional
+    // @Transactional — открывает транзакцию; readOnly=true — только чтение; в тестах — откат
+    // @Transactional — 开启事务；readOnly=true 只读；测试里回滚
     public boolean save(Employee employee, Long departmentId) {
         employee.setDepartment(departmentId == null ? null : departments.findById(departmentId)
                 .orElseThrow(() -> new NoSuchElementException("Подразделение не найдено: " + departmentId)));
@@ -93,6 +97,8 @@ public class EmployeeService {
     }
 
     @Transactional
+    // @Transactional — открывает транзакцию; readOnly=true — только чтение; в тестах — откат
+    // @Transactional — 开启事务；readOnly=true 只读；测试里回滚
     public void delete(Long id) {
         if (!employees.existsById(id)) {
             throw new NoSuchElementException("Сотрудник не найден: " + id);

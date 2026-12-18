@@ -42,6 +42,8 @@ public class GlobalExceptionHandler {
      * 权限不足——403。
      */
     @ExceptionHandler(AccessDeniedException.class)
+    // @ExceptionHandler — какой метод ловит какое исключение (404 / 403 / 500)
+    // @ExceptionHandler — 指定方法捕获哪种异常
     public ModelAndView accessDenied(AccessDeniedException ex, HttpServletRequest request) {
         log.warn("Отказано в доступе: {}", request.getRequestURI());
         return page(HttpStatus.FORBIDDEN, "error.403.title", "error.403.message");
@@ -52,6 +54,8 @@ public class GlobalExceptionHandler {
      * 任何未预料的错误——500，浏览器中不显示堆栈。
      */
     @ExceptionHandler(Exception.class)
+    // @ExceptionHandler — какой метод ловит какое исключение (404 / 403 / 500)
+    // @ExceptionHandler — 指定方法捕获哪种异常
     public ModelAndView serverError(Exception ex, HttpServletRequest request) {
         log.error("Необработанная ошибка при обработке {}", request.getRequestURI(), ex);
         return page(HttpStatus.INTERNAL_SERVER_ERROR, "error.500.title", "error.500.message");
